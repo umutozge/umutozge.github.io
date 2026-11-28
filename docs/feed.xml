@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://umutozge.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://umutozge.github.io/" rel="alternate" type="text/html" /><updated>2026-11-23T22:07:36+03:00</updated><id>https://umutozge.github.io/feed.xml</id><title type="html">Umut Özge</title><subtitle>Website for the courses offered by Dr. Umut Özge at the Graduate School of Informatics, Middle East Technical University.
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://umutozge.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://umutozge.github.io/" rel="alternate" type="text/html" /><updated>2026-11-28T22:48:40+03:00</updated><id>https://umutozge.github.io/feed.xml</id><title type="html">Umut Özge</title><subtitle>Website for the courses offered by Dr. Umut Özge at the Graduate School of Informatics, Middle East Technical University.
 </subtitle><entry><title type="html">Natural language semantics</title><link href="https://umutozge.github.io/posts/course/natural-language-semantics/" rel="alternate" type="text/html" title="Natural language semantics" /><published>2026-11-17T00:00:00+03:00</published><updated>2026-11-17T00:00:00+03:00</updated><id>https://umutozge.github.io/posts/course/natural-language-semantics</id><content type="html" xml:base="https://umutozge.github.io/posts/course/natural-language-semantics/"><![CDATA[<h2 id="the-meaning-of-traffic-lights">The meaning of traffic lights</h2>
 
 <p>The language of traffic lights, call it \(T\), is simply the set \(\{red, yellow, green\}\). The three expressions of \(T\) are associated with three distinct things that have nothing to do with colors. Those who are aware of this association are said to know the meaning of traffic lights. But, what are these things associated with traffic lights exactly?</p>
@@ -105,7 +105,7 @@
 
 <p>Before we dive into the details of the computational process of interpretation, we need to put in place some mathematical and notational background.</p>
 
-<h2 id="formal-background">Formal background</h2>
+<h2 id="some-formal-background">Some formal background</h2>
 
 <p>I will assume basic knowledge of sets, tuples, relations, and functions.</p>
 
@@ -137,7 +137,7 @@ characteristic function of \(A\), defined as follows:</p>
     
   </div>
 
-<p>We also call functions into \(\lbrace 0,1\rbrace\) <span class="term" id="boolean-functions">boolean functions</span>.</p>
+<p>Realtedly, we  call functions into \(\lbrace 0,1\rbrace\) <span class="term" id="boolean-functions">boolean functions</span>.</p>
 
 <p>We will usually try to think of sets as functions. The reason is that sets are “clumsy” for our general computational perspective in some sense that will be revealed later.</p>
 
@@ -213,37 +213,219 @@ characteristic function of \(A\), defined as follows:</p>
 
 <p>Thanks to currying, now we have the necessary machinery in place to be able treat relations like <em>love</em> as functions from individuals to boolean functions of individuals, i.e. sets of individuals. The arguments to such a relation can now be fed one by one. For instance, applying the semantic value of <em>love</em> to its argument <em>Mary</em> will yield a function that returns 1 if fed an individual who loves Mary, and 0 otherwise.</p>
 
-<h3 id="semantic-types">Semantic types</h3>
+<h3 id="notation">Notation</h3>
 
-<p>In programming, expressions are evaluated to their values. It is possible to give some structure to the universe where values live. Some values are strings, some are integers, some are boolean values. This categorization defines their <span class="term" id="types">types</span>. In some programming languages, not only values but also the names of identifiers under which one stores those values have types. If you decide that <code class="language-plaintext highlighter-rouge">x</code> is an identifier of type string, then you cannot store an integer under the name of <code class="language-plaintext highlighter-rouge">x</code>.</p>
+<h4 id="juxtaposition">Juxtaposition</h4>
 
-<p>We will treat natural languages, at one level of abstraction, as programming languages of the second sort. Both names and their values will always belong to a type.</p>
+<p>In programming and mathematics, it is standard to apply a function to its arguments by wrapping the latter in parentheses (<code class="language-plaintext highlighter-rouge">foo(a)</code> or \(f(a)\)). We will use parentheses in a different way. In our notation the value of \(f\) applied to \(a\) is simply \(fa\), namely juxtaposition.</p>
 
-<p>The sets we put as domain and codomain of a function are also nothing but types. Not only the domain and codomain, but also the structure you form by combining the to with ‘\(\mapsto\)’ is a type. The square function \(f(x)=x^2\) is usually defined as a function of the complex type \(\mathbb{R}\mapsto \mathbb{R}\), combining the two occurrences of the basic type \(\mathbb{R}\).</p>
+<p>Function application associates to left, therefore,</p>
 
-<p>The function that we will imagine as the semantic value of the verb <em>walks</em> will be of type \(f:A\mapsto \{1, 0\}\) <em>love</em> will be of type \(f: A\mapsto (A\mapsto \{1,0\})\), where \(A\) is the set of objects that can stand as relata in the relation denoted by <em>love</em>.</p>
+\[\begin{align*}
+ x\cnct y \cnct z &amp;\equiv&amp; ((xy)z) &amp; \\
+ x(yz) &amp;\equiv&amp; (x(yz)) &amp;\\
+ x(yz)w &amp;\equiv&amp; ((x(yz))w) &amp;
+\end{align*}\]
+
+<p>Curried prefix notation for infix operators will be,</p>
+
+\[(x \circ y) \equiv \circ x y\]
+
+<p>But, when it aids readability, we will continue to use the familiar infix notation.</p>
+
+<h4 id="prime-convention">Prime convention</h4>
+
+<p>We distinguish variables from constants by,</p>
+
+<ol>
+  <li>Constants are primed (\(love'\));</li>
+  <li>Variables are single character (\(x\)).</li>
+</ol>
+
+<p>For instance <code class="language-plaintext highlighter-rouge">max(max(4,x),sqrt(len(a)))</code> is <code class="language-plaintext highlighter-rouge">max'(max'4'x)(sqrt'(len'a))</code>, and \(gcd(8,12)\) and \(gcd(x,2)\) are \(gcd'8'12'\) and \(gcd'x 2'\).</p>
+
+<h2 id="semantic-types">Semantic types</h2>
+
+<p>In programming, expressions are evaluated to their values. It is possible to give some structure to the universe where values live. Some values are strings, some are integers, some are boolean values. This categorization defines their <span class="term" id="types">types</span>. In some programming languages, not only values but also the names of identifiers under which one stores those values have types. In such languages, you need to define the type of an identifier. If you state that the symbol <code class="language-plaintext highlighter-rouge">x</code> is an identifier of a memory location that can only store strings – defining its type as such, then you cannot store an integer under the name of <code class="language-plaintext highlighter-rouge">x</code>.</p>
+
+<p>We will treat natural languages, at some level of abstraction, as programming languages of the second sort, i.e., names will belong to some type.</p>
+
+<p>The signature of a function (e.g. \(f:A\mapsto B\)) in mathematical notation is a statement about types. Not only the domain and codomain, but also the structure you form by combining the to with ‘\(\mapsto\)’ is a type. The square function \(f(x)=x^2\) is defined as a function of the complex type \(\mathbb{R}\mapsto \mathbb{R}\), combining the two occurrences of the basic type \(\mathbb{R}\).</p>
+
+<p>When you learn a programming language in the proper way, you gradually learn the set of basic types available in the language. Basic types, however, will not be able to cover every possible type since any function written in the language will have a type, and the number of type-wise distinct functions that can be written in a programming language is unbound.  As usual, you need to define an infinite set of possible types by giving the atoms and defining the rule(s) of production.</p>
+
+<p>We will start with two basic types, and add more as we proceed. It is remarkable how far one can go with just two basic types in semantics.</p>
+
+<ol>
+  <li>One of our basic types is the type of expressions that have a truth value; sentences like <em>Mary smiled</em>, <em>John annoyed Mary</em>, <em>John might have annoyed but Harry must have pleased Mary</em>, etc.  We will name this type \(t\).</li>
+  <li>The second basic type is the type of individuals (or entities), and it is named \(e\).</li>
+</ol>
+
+<p>The type of a function is named by the parenthesized concatenation of its domain (input) type and the codomain (output) type. For instance, <em>smiles</em> is (interpreted) as a function that returns 1 or 0 according to whether or not it takes an individual who had a smile on his/her face some time before the expression is uttered. Therefore it has the type \((et)\), a function from individuals (or entities) to truth values. We interpret expressions like <em>love</em> as a one-argument function from entities to functions from entities to truth values. Thus it has the type \((e(et))\).</p>
+
+<p>Here is the definition of the set of semantic types,</p>
+
+<div class="item" id="df-sem-types" data-kind="defintion" data-label="Definition" data-title="Semantic types" data-ref="Definition">
+
+    
+      <p>Let \(A\) be the set of basic semantic types, the set \(T\) of semantic types is the smallest set such that,</p>
+
+<ol>
+  <li>\(A\subset T\)</li>
+  <li>If \(t_1, t_2\in T\) , then \((t_1t_2)\in T\)</li>
+</ol>
+
+    
+
+
+    
+
+    
+
+    
+  </div>
+
+<p>Type construction also associates to left, therefore \((e(et))\) gets simplified to \(e(et)\), and \(eet\) is the simplified form of \(((ee)t)\), which is the type of a function that takes a function from entities to entities as input and returns a truth value.</p>
+
+<h2 id="logical-form">Logical Form</h2>
+
+<p>A key supporting argument behind Chomsky’s objection to the empiricism of his day is that the surface form of languages may conceal some systematic intricacies on the meaning side. Most famously,<sup id="fnref:aspects"><a href="#fn:aspects" class="footnote" rel="footnote" role="doc-noteref">16</a></sup> he illustrates over the following <span class="term" id="minimal-pairs">minimal pairs</span><sup id="fnref:minpair"><a href="#fn:minpair" class="footnote" rel="footnote" role="doc-noteref">17</a></sup> involving the verbs <em>persuade</em> and <em>expect</em>. The sentences,</p>
+
+\[\text{I persuaded John to leave.}\nonumber\]
+
+<p>and</p>
+
+\[\text{I expected John to leave.}\nonumber\]
+
+<p>look quite alike on the surface. Any differences besides the obvious meaning difference between <em>expect</em> and <em>persuade</em>?</p>
+
+<p>Chomsky invites us to form further minimal pairs from each sentence by putting an active versus passive sentence in place of <em>John to leave</em>. First for <em>persuade</em>:</p>
+
+\[\text{I persuaded a specialist to examine John.}\nonumber\]
+
+<p>versus</p>
+
+\[\text{I persuaded John to be examined by a specialist.}\nonumber\]
+
+<p>Now for <em>expect</em>:</p>
+
+\[\text{I expected a specialist to examine John.}\nonumber\]
+
+<p>versus</p>
+
+\[\text{I expected John to be examined by a specialist.}\nonumber\]
+
+<p>The <em>expect</em>-pair are synonymous in the sense that it is impossible to think of a situation where one sentence denotes a true proposition while the other does not. The <em>persuade</em> pair are not, however. I might have persuaded a specialist to examine John without having persuaded John to be examined at all.</p>
+
+<p>The difference appears to be that, in the case of,</p>
+
+\[\text{I persuaded John to leave.}\nonumber\]
+
+<p>John is enrolled in both a persuasion relation with the speaker and in the event of leaving. In,</p>
+
+\[\text{I expected John to leave.}\nonumber\]
+
+<p>the speaker is in relation to John’s leaving without being in a binary expectation relation with John.<sup id="fnref:turex"><a href="#fn:turex" class="footnote" rel="footnote" role="doc-noteref">18</a></sup></p>
+
+<p>A little more formal depiction of the difference between <em>expect</em> and <em>persuade</em> would be,</p>
+
+\[Persuade(Speaker,John,Leave(John))\]
+
+<p>versus</p>
+
+\[Expect(Speaker, Leave(John))\]
+
+<p>If you are confused by the structure assigned to <em>persuade</em> sentence, think of it as “The speaker is in a relation of persuasion with John, and what is expected to hold as a result of this persuasion is John leaving.”</p>
+
+<p class="notice--warning">Can you convert these formulae to our notation?<sup id="fnref:convert"><a href="#fn:convert" class="footnote" rel="footnote" role="doc-noteref">19</a></sup></p>
+
+<p>We saw that surface form similarity does not guarantee meaning similarity. Another type of mismatch between surface form and meaning is one surface form instantiating multiple meanings, which is called <span class="term" id="ambiguity">ambiguity</span>. Take,</p>
+
+\[\text{I saw the man with the telescope.}\nonumber\]
+
+<p>which has two <span class="term" id="readings">readings</span>, as semanticists say. In one, the speaker, in the other, the man, holds the telescope. Two represent these readings we, in a sense, draw <em>logical pictures</em> of what is the case if the sentence is true in one or the other reading. The formulae we drew above for <em>persuade</em> and <em>expect</em> sentences were also such pictures. We name these pictures <span class="term" id="logical-forms">logical forms</span> (abbreviated to “lf”).</p>
+
+<h3 id="some-practice-in-types">Some practice in types</h3>
+
+<p>I will now illustrate how to draw logical forms. First, note that one can draw many different LF’s for a given expression. What makes a particular LF a good one is how well it fulfils your aims. In semantics, our ultimate goal is to be able to make the inferences that humans can make. Take the LF’s I offer below as hypotheses about what the sentence means. They will inevitably be low quality hypotheses since we do not know yet enough about how to integrate events and actions into our LF’s.</p>
+
+<p>Let’s start with the speaker holding the telescope:</p>
+
+\[see'(the' telescope')(the' man')speaker'\]
+
+<p>In my formulation, <em>see</em> denotes a three place boolean function that relates three individuals: the first is the experiencer of the visual perception, the second is the object that is the object of that experience, and the third is the instrument used in seeing. I model <em>the</em> as a function,  a single argument function that takes another single-argument function as an argument, and returns a specific individual that satisfies that function. I guess this is fair enough – when I come to you and say that <em>I really like this department</em>, I am counting on us sharing the same function \(the'\), so that yours will pick the same individual as mine from the set of departments; if our \(the'\)s do not match, we misunderstand each other. Finally, I simply ignored <em>with</em> in the logical form, taking it to be semantically inert. I treated it like the <em>with</em> in <em>Bob’s in love with Alice</em>.</p>
+
+<p>What are the semantic types of all these devices I used in my interpretation? Can you tell?</p>
+
+<p>Compare with your answer,</p>
+
+\[\{speaker'_e, man'_{et}, telescope'_{et}, see'_{e(e(et))},the'_{ete}\}\]
+
+<p>The second reading is slightly more tricky,</p>
+
+\[see'\mathbf{NULL}(the'(intersect'(have'(the'telescope'))man'))speaker'\]
+
+<p>Here, I treat <em>see</em> and <em>the</em> exactly like above. One novelty is \(\mathbf{NULL}\). Think of it as a special symbol that certain functions can take as argument in some specific slots. For instance when you say <em>I ate</em>, I know that you ate something, but don’t know exactly what – think of \(\mathbf{NULL}\) as the thing that stands for such values on the semantic side. If the function who takes \(\mathbf{NULL}\) has a default value for that slot, it inserts that value, perhaps.</p>
+
+<p>For the second argument of \(see'\), the object seen, I had to put there a  specific man who somehow has a specific telescope. By the way, don’t think that the telescope has to be in his hand or whatever. The sentence does not say anything on that. Imagine a scenario where you and I are two spies stalking two men. We know little about these men, but when we first saw them a week ago one of the men was carrying a telescope. Now I come to you and say <em>I saw the man with the telescope</em>, to report my experience of seeing the man with the telescope earlier in the day. You have no difficulty figuring out what and whom I’m talking about.</p>
+
+<p>Anyway. My function \(have'\) establishes this abstract “have” relation that is expressed with the word <em>with</em> in one of its meanings – remember I had a <em>with</em> with no effect above. The value \(have'(the' telescope')\) is the characteristic function of the set of individuals stand in this abstract having relation to the specific telescope individual that \((the' telescope')\) returns.</p>
+
+<p>The function \(intersect'\) is a two argument function that returns the intersection of its arguments. Its result provides the set that the leftmost \(the'\) requires.</p>
+
+<p>What are the types of all these?</p>
+
+<p>Compare with your answer,</p>
+
+\[\{speaker'_e, \mathbf{NULL}_e, man'_{et}, telescope'_{et}, see'_{e(e(et))},the'_{ete}, have'_{e(et)}, intersect'_{et(et(et))}\}\]
+
+<!--
 
 <hr class="topic-separator" />
 
-<p>Now we can start to talk about the meaning of the English sentence <em>John loves Mary</em> denoted by,</p>
+In defining our formal language for semantic representations, every item
+in our vocabulary will belong to one of the types defined as in the definition
+above.
 
-\[\interp{(\sign{John\oplus (loves\oplus Mary)})}\]
 
-<p>This brings us to the question about the codomain \(M\) of the function \(\interp{\cdot}\), namely the universe from which the evaluation function picks the semantic values of its input signs?</p>
+Now we can start to talk about the meaning of the English sentence _John loves Mary_ denoted by,
 
-<h2 id="model">Model</h2>
+$$
+\interp{(\sign{John\oplus (loves\oplus Mary)})}
+$$
 
-<p>What is this ability we start to have when we understand a proposition? Let’s proceed over the word “case”. Here is a definition from <a href="https://www.oed.com/dictionary/case_n1?tab=meaning_and_use#10014900">OED</a>:</p>
 
-<blockquote>
-  <p>An instance of a particular situation; an example of something occurring; a particular circumstance or state of affairs.</p>
-</blockquote>
+This brings us to the question about the codomain $$M$$ of the function $$\interp{\cdot}$$, namely the universe from which the evaluation function picks the semantic values of its input signs?
 
-<p>With this definition, one is inclined to think that each sheet in our game is a case, as each depicts a state of affairs involving some individuals and relations between them. But the grammar of the phrase “the case” in “knowing what the case is”, suggests that, when we understand \(p\) we can pick one unique case among the cases. This is not what happens in the game, though. You do not pick <em>the case</em>, you pick a <em>set</em> of cases with a common denominator. What you know is that common denominator.</p>
 
-<p>We will take that common denominator to be a function from cases to a two element set. Any two elements, one standing for “OK” and the other for “not OK” will do. Whenever we have such a binary valued function from a set, we actually define a subset of our domain, or simply a set. The technical name is <span class="term" id="characteristic-function">characteristic function</span>.</p>
+## Model
 
-<div class="item" id="df-char-func" data-kind="definition" data-label="Definition" data-title="Characteristic function" data-ref="Definition">
+What is this ability we start to have when we understand a proposition? Let's proceed over the word "case". Here is a definition from [OED](https://www.oed.com/dictionary/case_n1?tab=meaning_and_use#10014900):
+
+> An instance of a particular situation; an example of something occurring; a particular circumstance or state of affairs.
+
+
+With this definition, one is inclined to think that each sheet in our game is a case, as each depicts a state of affairs involving some individuals and relations between them. But the grammar of the phrase "the case" in "knowing what the case is", suggests that, when we understand $$p$$ we can pick one unique case among the cases. This is not what happens in the game, though. You do not pick _the case_, you pick a _set_ of cases with a common denominator. What you know is that common denominator.
+
+We will take that common denominator to be a function from cases to a two element set. Any two elements, one standing for "OK" and the other for "not OK" will do. Whenever we have such a binary valued function from a set, we actually define a subset of our domain, or simply a set. The technical name is <span class="term" id="characteristic-function">characteristic function</span>.
+
+
+
+
+
+
+
+
+
+  
+
+  <div class="item"
+       id="df-char-func"
+       data-kind="definition"
+       data-label="Definition"
+       data-title="Characteristic function"
+       data-ref="Definition"
+       markdown="0">
 
     
       <p>For every set \(A\), there exists a unique function \(f_A\), called the
@@ -265,13 +447,34 @@ characteristic function of \(A\), defined as follows:</p>
     
   </div>
 
-<p class="notice--danger">Do not confuse the values \(0\) and \(1\) with the usual integers. We could have \(\top\) and \(\bot\) or any other distinct symbols instead of these. Think of them as integers cast to boolean type by a statement like <code class="language-plaintext highlighter-rouge">if</code>.</p>
 
-<p>In this setting, a proposition is a characteristic function of a set of cases, a function from the set of all possible cases to the set \(\lbrace 0, 1\rbrace\).</p>
 
-<p>Therefore, the semantic value of <em>John loves Mary</em> will be a function from cases to \(\lbrace 0, 1\rbrace\). In order to proceed, we need to have a representation of what a case is, and this needs to be more formal than our laminated sheets. The term for case in semantics is <span class="term" id="model">model</span>.</p>
 
-<div class="item" id="df-semantic-model" data-kind="definition" data-label="Definition" data-title="Semantic model" data-ref="Definition">
+Do not confuse the values $$0$$ and $$1$$ with the usual integers. We could have $$\top$$ and $$\bot$$ or any other distinct symbols instead of these. Think of them as integers cast to boolean type by a statement like `if`.
+{: .notice--danger}
+
+
+In this setting, a proposition is a characteristic function of a set of cases, a function from the set of all possible cases to the set $$\lbrace 0, 1\rbrace$$.
+
+Therefore, the semantic value of _John loves Mary_ will be a function from cases to $$\lbrace 0, 1\rbrace$$. In order to proceed, we need to have a representation of what a case is, and this needs to be more formal than our laminated sheets. The term for case in semantics is <span class="term" id="model">model</span>.
+
+
+
+
+
+
+
+
+
+  
+
+  <div class="item"
+       id="df-semantic-model"
+       data-kind="definition"
+       data-label="Definition"
+       data-title="Semantic model"
+       data-ref="Definition"
+       markdown="0">
 
     
       <p>A model \(M\) for a language \(L= \langle B, r\rangle\) is a triple \(\langle E,T,\mathrm{lex}\rangle\) where</p>
@@ -300,9 +503,27 @@ characteristic function of \(A\), defined as follows:</p>
     
   </div>
 
-<p>The universe of semantic objects is defined as,</p>
 
-<div class="item" id="df-semantic-objects" data-kind="definition" data-label="Definition" data-title="The unvierse of semantic objects" data-ref="Definition">
+
+The universe of semantic objects is defined as,
+
+
+
+
+
+
+
+
+
+  
+
+  <div class="item"
+       id="df-semantic-objects"
+       data-kind="definition"
+       data-label="Definition"
+       data-title="The unvierse of semantic objects"
+       data-ref="Definition"
+       markdown="0">
 
     
       <p>A universe of semantic objects \(U\) is constructed on the basis of an infinite set \(E\)  of individuals,<sup id="fnref:ind"><a href="#fn:ind" class="footnote" rel="footnote" role="doc-noteref">1</a></sup> and the set \(T= \lbrace 0, 1\rbrace\)<sup id="fnref:topbot"><a href="#fn:topbot" class="footnote" rel="footnote" role="doc-noteref">2</a></sup> disjoint with \(E\) as follows,</p>
@@ -339,36 +560,57 @@ characteristic function of \(A\), defined as follows:</p>
     
   </div>
 
-<p>In plain words, the universe of semantic objects is a set-theoretic universe containing all possible structures that can be formed on the basis of some primitive atoms, by using set and tuple constructors.</p>
 
-<div class="notice--warning">
-  <p><strong>Digression:</strong>
+
+In plain words, the universe of semantic objects is a set-theoretic universe containing all possible structures that can be formed on the basis of some primitive atoms, by using set and tuple constructors.
+
+
+<div class="notice--warning" markdown="1">
+**Digression:**
 The definition of semantic objects might expectedly appear confusing for some of you. If what is confusing is the individual mathematical steps, then please revise the relevant material on set-theory, and skip the rest of this digression.
-<br />
-<br />
-If you have difficulty in understanding the motivation of the definition despite you have no problem with the notation, here are some key points that might help:</p>
-  <ol>
-    <li>We want a universe that allows for possibly non-finite sets with arbitrary but finite depth, with depth defined as the maximum number of braces you need to open up to reach an atom.</li>
-    <li>Power set part of the second clause increments the set-induced depth and the comprehension part handles the tuple-induced depth. Of course sets and tuples can intermix freely.</li>
-    <li>As we have full power sets, we allow for non-finite sets at every level.</li>
-    <li>Tuples, on the other hand, has arbitrary but finite size.</li>
-    <li>The infinite set \(U\) of objects is constructed in stages, so that the subscript of each stage is the maximum depth the objects created at that stage can have. Each object you pick from \(U\) will always have a finite depth. But there will always be structures with greater depth in \(U\). Therefore, you can have a structure in any depth you like, but once you have it the depth gets fixed.</li>
-  </ol>
+<br/>
+<br/>
+If you have difficulty in understanding the motivation of the definition despite you have no problem with the notation, here are some key points that might help:
+1. We want a universe that allows for possibly non-finite sets with arbitrary but finite depth, with depth defined as the maximum number of braces you need to open up to reach an atom.
+1. Power set part of the second clause increments the set-induced depth and the comprehension part handles the tuple-induced depth. Of course sets and tuples can intermix freely.
+1. As we have full power sets, we allow for non-finite sets at every level.
+1. Tuples, on the other hand, has arbitrary but finite size.
+1. The infinite set $$U$$ of objects is constructed in stages, so that the subscript of each stage is the maximum depth the objects created at that stage can have. Each object you pick from $$U$$ will always have a finite depth. But there will always be structures with greater depth in $$U$$. Therefore, you can have a structure in any depth you like, but once you have it the depth gets fixed.
 </div>
 
-<h2 id="compositionality">Compositionality</h2>
 
-<p>We now take the value,</p>
+## Compositionality
 
-\[\interp{(\sign{John\oplus (loves\oplus Mary)})}\]
+We now take the value,
 
-<p>to be a function from models to \(\lbrace 0, 1\rbrace\), which is to say that the meaning of <em>John loves Mary</em> is a decision procedure which can tell between cases where the sentence is true and the cases where it is false.</p>
+$$
+\interp{(\sign{John\oplus (loves\oplus Mary)})}
+$$
 
-<p class="notice--info">We could have equivalently taken the function \(\interp{\cdot}\) to be \(S\times M \mapsto \lbrace 0,1\rbrace\); after all what it does is to take a sign and a model and return \(0\) or \(1\), a function that takes two arguments. We will almost always do things in the former way. Our functions will always take a single argument, and at times return other single argument functions as values. We will have more about this below.</p>
+to be a function from models to $$\lbrace 0, 1\rbrace$$, which is to say that the meaning of _John loves Mary_ is a decision procedure which can tell between cases where the sentence is true and the cases where it is false.
 
-<p>Let’s take an example model \(M\):</p>
+We could have equivalently taken the function $$\interp{\cdot}$$ to be $$S\times M \mapsto \lbrace 0,1\rbrace$$; after all what it does is to take a sign and a model and return $$0$$ or $$1$$, a function that takes two arguments. We will almost always do things in the former way. Our functions will always take a single argument, and at times return other single argument functions as values. We will have more about this below.
+{: .notice--info}
 
-<div class="item" id="eg-model-jlm" data-kind="example" data-label="Model" data-title="A simple model" data-ref="Model">
+Let's take an example model $$M$$:
+
+
+
+
+
+
+
+
+
+  
+
+  <div class="item"
+       id="eg-model-jlm"
+       data-kind="example"
+       data-label="Model"
+       data-title="A simple model"
+       data-ref="Model"
+       markdown="0">
 
     
       <p>\(M = \langle E,\lbrace 0, 1\rbrace, \mathrm{lex}\rangle\) with domain:</p>
@@ -392,82 +634,128 @@ E &amp;= \{a,b,c,d,e\}\\
     
   </div>
 
-<p>Then we have,</p>
 
-\[\interp{(\sign{John\oplus (loves\oplus Mary)})}(M) = 0\]
 
-<p>while we would have</p>
 
-\[\interp{(\sign{Mary\oplus (loves\oplus John)})}(M) = 1\]
+Then we have,
 
-<p>Further changes in the component signs or their arrangement will alter the behaviour of \(\interp{\cdot}\). This is one of the fundamental principles in semantics, which is sometimes called “Frege’s principle”:<sup id="fnref:jannsen"><a href="#fn:jannsen" class="footnote" rel="footnote" role="doc-noteref">16</a></sup></p>
+$$
+\interp{(\sign{John\oplus (loves\oplus Mary)})}(M) = 0
+$$
 
-<p class="notice--warning"><strong>The principle of compositionality</strong>: The meaning of the whole is a function of the meaning of its parts and the way they come together.</p>
+while we would have
 
-<p>Now the question is: How do we make \(\interp{\cdot}\) sensitive to the internal structure of its inputs in a non-random fashion?</p>
+$$
+\interp{(\sign{Mary\oplus (loves\oplus John)})}(M) = 1
+$$
 
-<p>Let’s switch to a much simpler evaluation task where the principle of compositionality is applicable. Let’s assume we are trying to evaluate the language,</p>
 
-\[L = \langle B, \{\circ,\sim\}\rangle\]
+Further changes in the component signs or their arrangement will alter the behaviour of $$\interp{\cdot}$$. This is one of the fundamental principles in semantics, which is sometimes called "Frege's principle":[^jannsen]
 
-<p>where the set of basic signs \(B\) is defined as the smallest set that contains any string that can be formed by zero or more repetitions of the symbols \(\triangle\) and \(\square\) in any order.</p>
+[^jannsen]: See [Janssen (1997)](https://www.sciencedirect.com/science/chapter/edited-volume/abs/pii/B9780444817143500114) for the problems with this naming.
 
-<p>The production operators \(\circ\) and \(\sim\) are defined as,</p>
+**The principle of compositionality**: The meaning of the whole is a function of the meaning of its parts and the way they come together.
+{: .notice--warning}
 
-\[\text{If } \alpha,\beta \in \closure{\{\circ,\sim\}}{L}  \text{ s.t. } \sim \text{ does not occur in them, then so are} (\alpha \circ \beta), (\alpha \sim \beta).\]
+Now the question is: How do we make $$\interp{\cdot}$$ sensitive to the internal structure of its inputs in a non-random fashion?
 
-<p>which says that \(\sim\) is a one-shot tool, while \(\circ\) is unbounded.</p>
 
-<p>Take the following sign of \(L\),</p>
+Let's switch to a much simpler evaluation task where the principle of compositionality is applicable. Let's assume we are trying to evaluate the language,
 
-\[k = ((\triangle\square\square\square \circ \triangle\square\triangle) \sim (\triangle\square\square \circ (\triangle\triangle\triangle \circ \triangle\square\triangle)))\]
+$$
+L = \langle B, \{\circ,\sim\}\rangle
+$$
 
-<p>What is \(\interp{k}\)?</p>
+where the set of basic signs $$B$$ is defined as the smallest set that contains any string that can be formed by zero or more repetitions of the symbols $$\triangle$$ and $$\square$$ in any order.
 
-<p>Likening it to the case above, we might think that it must be a function from models to \(\{0,1\}\). But a possible model gives a set of individuals and a function \(\lexf\) that maps the basic signs to their values. It simply leaves out the construction operators \(\circ\) and \(\sim\). And without them, it seems impossible to map a given model to one of 0 or 1.</p>
 
-<p>Back to the principle of compositionality, this is exactly why the principle has an <em>and</em>: we need to be able to make sense of both the basic components <em>and</em> the way they combine into larger structures.</p>
+The production operators $$\circ$$ and $$\sim$$ are defined as,
 
-<p>It turns out that the evaluator \(\interp{\cdot}\) needs to have another parameter for handling the construction operators. Here is one possible account for \(L\), given in an inductive form,</p>
+$$
+\text{If } \alpha,\beta \in \closure{\{\circ,\sim\}}{L}  \text{ s.t. } \sim \text{ does not occur in them, then so are} (\alpha \circ \beta), (\alpha \sim \beta).
+$$
 
-<p>Given \(L\) as defined above and a model \(M=\langle E,\{0,1\}, \lexf \rangle\) for \(L\),</p>
-<ol>
-  <li>\(\interp{\alpha} = \lexf(\alpha)\), if \(\alpha \in B\)</li>
-  <li>\(\interp{(\alpha_1\circ\alpha_2)} = \interp{\alpha_1} + \interp{\alpha_2}\);</li>
-  <li>\(\interp{(\alpha_1\sim\alpha_2)} = 1\), if \(\interp{\alpha_1} = \interp{\alpha_2}\), and 0 otherwise;</li>
-</ol>
+which says that $$\sim$$ is a one-shot tool, while $$\circ$$ is unbounded.
 
-<p>This is the mechanics of the evaluation function \(\interp{\cdot}\). If you want to get a specific value, you need to provide a concrete model to it. One possible model would be having \(E\) as the set of integers and having \(\lexf\) map a string of \(\triangle\)s and \(\square\)s to the decimal representation of the integer obtained by treating \(\triangle\)s as 1 and \(\square\)s as 0.</p>
+Take the following sign of $$L$$,
 
-<p>Before returning to our natural language example and see how this mechanics apply there, we need to learn about Currying.</p>
+$$
+k = ((\triangle\square\square\square \circ \triangle\square\triangle) \sim (\triangle\square\square \circ (\triangle\triangle\triangle \circ \triangle\square\triangle)))
+$$
 
-<h2 id="curried-english">Curried English</h2>
+What is $$\interp{k}$$?
 
-<p>Now back to our <em>John loves Mary</em> example. How can we treat it as we treated arithmetical equalities above?</p>
+Likening it to the case above, we might think that it must be a function from models to $$\{0,1\}$$. But a possible model gives a set of individuals and a function $$\lexf$$ that maps the basic signs to their values. It simply leaves out the construction operators $$\circ$$ and $$\sim$$. And without them, it seems impossible to map a given model to one of 0 or 1.
 
-<p>In evaluating,</p>
 
-\[(\sign{John\oplus (loves\oplus Mary)})\]
+Back to the principle of compositionality, this is exactly why the principle has an _and_: we need to be able to make sense of both the basic components _and_ the way they combine into larger structures.
 
-<p>the evaluator, at some point, has to be able to evaluate the part,</p>
+It turns out that the evaluator $$\interp{\cdot}$$ needs to have another parameter for handling the construction operators. Here is one possible account for $$L$$, given in an inductive form,
 
-\[\sign{(loves\oplus Mary)}\]
+Given $$L$$ as defined above and a model $$M=\langle E,\{0,1\}, \lexf \rangle$$ for $$L$$,
+1. $$\interp{\alpha} = \lexf(\alpha)$$, if $$\alpha \in B$$
+1. $$\interp{(\alpha_1\circ\alpha_2)} = \interp{\alpha_1} + \interp{\alpha_2}$$;
+1. $$\interp{(\alpha_1\sim\alpha_2)} = 1$$, if $$\interp{\alpha_1} = \interp{\alpha_2}$$, and 0 otherwise;
 
-<p>We can accomplish this by taking the meaning of <em>loves</em> to be a single-argument function that returns another single-argument function. The meaning of <em>Mary</em> will be an atomic value that the love function will apply to. Let’s denote these values as \(love'\) and \(mary'\). We now have,</p>
 
-\[\interp{\sign{(loves\oplus Mary)}} = love'(mary')\]
+This is the mechanics of the evaluation function $$\interp{\cdot}$$. If you want to get a specific value, you need to provide a concrete model to it. One possible model would be having $$E$$ as the set of integers and having $$\lexf$$ map a string of $$\triangle$$s and $$\square$$s to the decimal representation of the integer obtained by treating $$\triangle$$s as 1 and $$\square$$s as 0.
 
-<p>This is a function that takes another atomic value like \(mary'\) and returns 1 if the relation of love holds between the two, and 0 otherwise. Therefore,</p>
+Before returning to our natural language example and see how this mechanics apply there, we need to learn about Currying.
 
-\[(\sign{John\oplus (loves\oplus Mary)}) = love'(mary')(john')\]
 
-<p>This is the value that would be written as,</p>
+## Curried English
 
-\[Love(john,mary)\]
+Now back to our _John loves Mary_ example. How can we treat it as we treated arithmetical equalities above?
 
-<p>in standard first-order logic notation. There is a linguistic reason why we “feed” the arguments in the reverse order, but we will come to that later. Here is another notational convention that will take some time to get used to:</p>
+In evaluating,
 
-<div class="item" id="df-app-notation" data-kind="definition" data-label="Definition" data-title="Functional application notation" data-ref="Definition">
+$$
+(\sign{John\oplus (loves\oplus Mary)})
+$$
+
+the evaluator, at some point, has to be able to evaluate the part,
+
+$$
+\sign{(loves\oplus Mary)}
+$$
+
+We can accomplish this by taking the meaning of _loves_ to be a single-argument function that returns another single-argument function. The meaning of _Mary_ will be an atomic value that the love function will apply to. Let's denote these values as $$love'$$ and $$mary'$$. We now have,
+
+$$
+\interp{\sign{(loves\oplus Mary)}} = love'(mary')
+$$
+
+This is a function that takes another atomic value like $$mary'$$ and returns 1 if the relation of love holds between the two, and 0 otherwise. Therefore,
+
+$$
+(\sign{John\oplus (loves\oplus Mary)}) = love'(mary')(john')
+$$
+
+This is the value that would be written as,
+
+$$
+Love(john,mary)
+$$
+
+in standard first-order logic notation. There is a linguistic reason why we "feed" the arguments in the reverse order, but we will come to that later. Here is another notational convention that will take some time to get used to:
+
+
+
+
+
+
+
+
+
+  
+
+  <div class="item"
+       id="df-app-notation"
+       data-kind="definition"
+       data-label="Definition"
+       data-title="Functional application notation"
+       data-ref="Definition"
+       markdown="0">
 
     
       <p>Given a function \(f\) and an argument \(a\), \(f(a)\) will be notated as \((f\cnct a)\). Parentheses will be eliminated in a left associative fashion.</p>
@@ -483,29 +771,37 @@ E &amp;= \{a,b,c,d,e\}\\
     
   </div>
 
-<p>Under these conventions the logical representation of <em>John loves Mary</em> becomes,</p>
 
-\[((loves'\cnct mary')\cnct john')\]
 
-<p>which will be simplified to,</p>
 
-\[loves'mary'john'\]
+Under these conventions the logical representation of _John loves Mary_ becomes,
 
-<p>We will assume that natural language expressions get transformed
+$$
+((loves'\cnct mary')\cnct john')
+$$
+
+which will be simplified to,
+
+$$
+loves'mary'john'
+$$
+
+
+We will assume that natural language expressions get transformed
 into a formal disambiguated language. The formal language we will use is
 a slight variant of first-order logic with equality and lambda
 abstraction. We will develop it gradually. There are certain notational
 conventions and conceptual points we diverge from first-order logic. We
 will first discuss those.
-In natural language semantics, the general practice – or where people
-usually begin – is to take the world as the model. This approach
+In natural language semantics, the general practice -- or where people
+usually begin -- is to take the world as the model. This approach
 conceives the world as consisting of entities (humans, cats, chairs,
-hopes, fears…) and properties of and relations among these entities.
-Again to give a very simple example: the expression “the largest planet
-in the solar system as of October 15, 2017, 14:14:19 CET" is mapped to
-Jupiter.</p>
+hopes, fears...) and properties of and relations among these entities.
+Again to give a very simple example: the expression "the largest planet
+in the solar system as of October 15, 2017, 14:14:19 CET\" is mapped to
+Jupiter.
 
-<p>Although model-theoretic semanticists intend to associate language with
+Although model-theoretic semanticists intend to associate language with
 the world outside, they use a certain formal representation of the world
 instead of the world itself, when they construct their semantic
 theories. In the case of physical objects like Jupiter or the chair I
@@ -514,122 +810,90 @@ objects are impractical (or impossible in the case of Jupiter) to put on
 paper or computer screen, where you describe your semantics. There are
 also abstract objects that language refers to, but for which it is not
 easy, if not impossible, to pick corresponding objects from the outer
-world.</p>
+world.
 
-<p>In natural language semantics, we are interested in natural languages,
+In natural language semantics, we are interested in natural languages,
 which are highly ambiguous. Given this and some other concerns that we
 will come to later, what semanticists do is to first map natural
 languages to a disambiguated formal language (e.g. first order logic),
 and then interpret the expressions of this formal language with respect
 to a given model. We will call such intermediate representation that
 serve a way point in mapping natural languages to model-theoretic
-objects “logical forms”. In what follows, we will have a deeper look at
+objects "logical forms". In what follows, we will have a deeper look at
 this process. We will return to the topic of how to map natural language
 expressions to logical forms later on, where we delve into the notion of
-grammar that governs that mapping.</p>
-
-<h2 id="semantic-types-1">Semantic types</h2>
-
-<p>In programming, the error you get when you attempt to take the square root of a
-string is a <span class="term" id="type-error">type error</span>. The square root function is a function from
-floats to floats, it neither accepts nor returns any other type of object. Our
-functions will be similarly typed, so that they work with only objects of types
-designated beforehand.</p>
-
-<p>Thanks to the fact that our functions are Curried, we will be able to
-elegantly characterize the set of possible types our functions can get
-on the basis of a small set of basic types.</p>
-
-<p>For now we will have only two basic types. It is remarkable how far one
-can go with just two basic types in semantics. One of our basic types is
-the type of expressions that have a truth value; a sentence like <em>Mary
-smiled</em>, for instance. We will designate this type with \(t\). The second
-basic type is the type of individuals (or entities), and it is
-designated by \(e\). What about functions? The type of a function is
-designated by having its domain’s (input) type and range’s (output) type
-concatenated and wrapped in parentheses.
-For instance, \(\sysm{smiles'}\) is a function that
-returns 1 or 0 according to whether or not it takes an individual who
-had a smile on his/her face some time before the expression is uttered.
-Therefore it has the type \((et)\), a function from individuals (or entities) to truth values.
-What about \(\sysm{loves'}\)? Given that it takes an individual and returns a function,
-its result type should be more complex than its input type. The type of
-\(loves'\) after it is fed an individual is a function that takes an individual as
-an input and gives 1 if that individual loves whatever was the first
-argument and 0 otherwise. Therefore \(\sysm{loves'}\) has the type \(\smtyp{e}{\smtyp{e}{t}}\): a function from
-individuals to functions from individuals to truth values.</p>
-
-<p>Here is a definition that provides all the possible types that can be
-built on the basis of a set of basic types \(T\) (\(=\lbrace e, t\rbrace\) in our
-case):</p>
-
-<div class="item" id="df-sem-types" data-kind="defintion" data-label="Definition" data-title="Semantic types" data-ref="Definition">
-
-    
-      <p>Given a set \(T\) of basic semantic types.</p>
-
-<ol>
-  <li>\(\tau\) is a semantic type if \(\tau \in T\).</li>
-  <li>If \(\tau_1\) and \(\tau_2\) are semantic types, then \(\smtyp{\tau_1}{\tau_2}\)
-is a semantic type.</li>
-  <li>Nothing else is a semantic type.</li>
-</ol>
-
-    
+grammar that governs that mapping.
 
 
-    
+## Semantic types
 
-    
 
-    
-  </div>
 
-<p>In defining our formal language for semantic representations, every item
-in our vocabulary will belong to one of the types defined as in the definition
-above.</p>
+## A language for logical forms
 
-<h2 id="a-language-for-logical-forms">A language for logical forms</h2>
 
-<h3 id="syntax">Syntax</h3>
+### Syntax
 
-<p>The vocabulary of our language – everything except parentheses – comes
+
+The vocabulary of our language -- everything except parentheses -- comes
 from the three sets below; type of each item is subscripted to its name,
-except quantifiers which do not have types.</p>
+except quantifiers which do not have types.
 
-<p>Logical constants come in two separate sets, connectives and
-quantifiers:</p>
+Logical constants come in two separate sets, connectives and
+quantifiers:
 
-\[\begin{align}
-K &amp;  =  \{\land_{\smtyp{t}{\smtyp{t}{t}}},\lor_{\smtyp{t}{\smtyp{t}{t}}},\to_{\smtyp{t}{\smtyp{t}{t}}},\neg_{\smtyp{t}{t}}\}\\
-Q &amp; =  \{\forall,\exists\}
-\end{align}\]
+$$
+\begin{align}
+K &  =  \{\land_{\smtyp{t}{\smtyp{t}{t}}},\lor_{\smtyp{t}{\smtyp{t}{t}}},\to_{\smtyp{t}{\smtyp{t}{t}}},\neg_{\smtyp{t}{t}}\}\\
+Q & =  \{\forall,\exists\}
+\end{align}
+$$
 
-<p>Non-logical constants:</p>
+Non-logical constants:
 
-\[C=\{\tcon{loves}{(e(et))},
+$$
+C=\{\tcon{loves}{(e(et))},
 \tcon{diameter}{\smtyp{e}{e}},
 \tcon{slowly}{\smtyp{\smtyp{e}{t}}{\smtyp{e}{t}}},
 \tcon{blue}{(et)},
 \tcon{j}{e},
-\ldots\}\]
+\ldots\}
+$$
 
-<p>Variables:</p>
+Variables:
 
-\[V=\{p_{(et)},q_{(et)},r_{(et)},\ldots,x_{e},y_{e},z_{e},\ldots\}\]
+$$
+V=\{p_{(et)},q_{(et)},r_{(et)},\ldots,x_{e},y_{e},z_{e},\ldots\}
+$$
 
-<p>Think of logical constants as function words in natural language;
+Think of logical constants as function words in natural language;
 non-logical constants as content-words; variables as pronouns. Variables
 are distinguished from non-logical constants by not having a prime. They
 are also always single character. When the type of an expression is not
-at issue or obvious, we do not write it.</p>
+at issue or obvious, we do not write it.
 
-<p>We are ready to define the well-formed expressions of our language.</p>
+We are ready to define the well-formed expressions of our language.
 
-<p>Let \(L\) be the set of well-formed expressions of the language of logical
-forms.</p>
+Let $$L$$ be the set of well-formed expressions of the language of logical
+forms.
 
-<div class="item" id="df-mt-l0" data-kind="defintion" data-label="Definition" data-title="Syntax" data-ref="Definition">
+
+
+
+
+
+
+
+
+  
+
+  <div class="item"
+       id="df-mt-l0"
+       data-kind="defintion"
+       data-label="Definition"
+       data-title="Syntax"
+       data-ref="Definition"
+       markdown="0">
 
     
       <p>Given the sets \(C\), \(K\), \(V\), \(Q\) for constants, connectives, variables,
@@ -652,11 +916,29 @@ and quantifiers, respectively, the language \(L\) is defined as follows:</p>
     
   </div>
 
-<p>Clause (1) says that all items in our vocabulary except the quantifiers
-are well-formed expressions. Clause (2) builds up complex expressions
-through function application. A simple example:</p>
 
-<div class="item" id="tr-mts-1" data-kind="example" data-label="Tree" data-title="" data-ref="Tree">
+
+Clause (1) says that all items in our vocabulary except the quantifiers
+are well-formed expressions. Clause (2) builds up complex expressions
+through function application. A simple example:
+
+
+
+
+
+
+
+
+
+  
+
+  <div class="item"
+       id="tr-mts-1"
+       data-kind="example"
+       data-label="Tree"
+       data-title=""
+       data-ref="Tree"
+       markdown="0">
 
     
       
@@ -676,13 +958,31 @@ through function application. A simple example:</p>
     
   </div>
 
-<p>The leaves of the tree \(\tcon{loves}{(e(et))}\) and \(x_{e}\) are
+
+
+The leaves of the tree $$\tcon{loves}{(e(et))}$$ and $$x_{e}$$ are
 validated by Clause (1), while application of the former to the latter
 to form the root of the tree, , is validated by Clause (2). Now we take
 a further step and apply the function we obtained in to another item
-from our vocabulary, this time a constant rather than a variable:</p>
+from our vocabulary, this time a constant rather than a variable:
 
-<div class="item" id="tr-mts-2" data-kind="example" data-label="Tree" data-title="" data-ref="Tree">
+
+
+
+
+
+
+
+
+  
+
+  <div class="item"
+       id="tr-mts-2"
+       data-kind="example"
+       data-label="Tree"
+       data-title=""
+       data-ref="Tree"
+       markdown="0">
 
     
       
@@ -702,18 +1002,36 @@ from our vocabulary, this time a constant rather than a variable:</p>
     
   </div>
 
-<p>Our type system says that the expression at the root of is of type \(t\),
+
+
+Our type system says that the expression at the root of is of type $$t$$,
 which means it must stand for something that can be true or false. An
 approximation to this formal expression from natural language would be
-<em>Mary loves it, him or her</em>. The variable acts like a pronoun as
+*Mary loves it, him or her*. The variable acts like a pronoun as
 mentioned above. And as in the case of natural language pronouns, we
 cannot decide on the truth value of the expression unless we know who or
-what the variable (or pronoun) stands for.</p>
+what the variable (or pronoun) stands for.
 
-<p>So far we made use of Clauses (1) and (2) of <a class="xref" href="#df-mt-l0" data-refmode="full"></a>.
-Now let us see Clause (3) in action.</p>
+So far we made use of Clauses (1) and (2) of <a class="xref" href="#df-mt-l0" data-refmode="full"></a>.
+Now let us see Clause (3) in action.
 
-<div class="item" id="tr-mts-3" data-kind="example" data-label="Tree" data-title="" data-ref="Tree">
+
+
+
+
+
+
+
+
+  
+
+  <div class="item"
+       id="tr-mts-3"
+       data-kind="example"
+       data-label="Tree"
+       data-title=""
+       data-ref="Tree"
+       markdown="0">
 
     
       
@@ -733,23 +1051,43 @@ Now let us see Clause (3) in action.</p>
     
   </div>
 
-<p>What we have here is an approximation to the sentence <em>Mary loves
-everything</em>.</p>
 
-<p>In a similar fashion, we can invite our connectives into the business.
+
+What we have here is an approximation to the sentence *Mary loves
+everything*.
+
+In a similar fashion, we can invite our connectives into the business.
 Connectives will also be curried functions, so that they can be applied to their
 arguments one by one. For instance, the conditional will be applied to its
 antecedent and consequent one by one, resulting in the following equivalence to
-standard logical notation:</p>
+standard logical notation:
 
-\[\begin{align*}
+$$
+\begin{align*}
 ((\to \alpha)\beta) \equiv \alpha\to\beta
-\end{align*}\]
+\end{align*}
+$$
 
-<p>Here is a representation corresponding to <em>For any individual, if
-Mary loves him or her, then there is someone who gets broken</em>:</p>
+Here is a representation corresponding to *For any individual, if
+Mary loves him or her, then there is someone who gets broken*:
 
-<div class="item" id="tr-mts-4" data-kind="example" data-label="Tree" data-title="" data-ref="Tree">
+
+
+
+
+
+
+
+
+  
+
+  <div class="item"
+       id="tr-mts-4"
+       data-kind="example"
+       data-label="Tree"
+       data-title=""
+       data-ref="Tree"
+       markdown="0">
 
     
       
@@ -769,27 +1107,48 @@ Mary loves him or her, then there is someone who gets broken</em>:</p>
     
   </div>
 
-<p>The formulas in their current forms are quite hard to read. One way to make them
+
+
+
+The formulas in their current forms are quite hard to read. One way to make them
 more readable is to agree on a convention to eliminate some parentheses. From
 now on we agree that in function application (i) outermost parentheses are
 omitted, and (ii) application associates to left. The first is easy to grasp:
-\(((fx)y)\) becomes \((fx)y\). The second needs some time get used to. Assume
+$$((fx)y)$$ becomes $$(fx)y$$. The second needs some time get used to. Assume
 you are given an expression with some of its parenthesis are removed. Left
 association means that in restoring the parentheses back, you start from the two
-left most expressions, <em>without looking into parentheses you encounter when
-counting the left-most two</em>. Here are a couple of examples:</p>
+left most expressions, *without looking into parentheses you encounter when
+counting the left-most two*. Here are a couple of examples:
 
-\[\begin{align*}
- x\cnct y \cnct z &amp;\equiv&amp; ((xy)z) &amp; \\
- x(yz) &amp;\equiv&amp; (x(yz)) &amp;\\
- x(yz)w &amp;\equiv&amp; ((x(yz))w) &amp;
-\end{align*}\]
+$$
+\begin{align*}
+ x\cnct y \cnct z &\equiv& ((xy)z) & \\
+ x(yz) &\equiv& (x(yz)) &\\
+ x(yz)w &\equiv& ((x(yz))w) &
+\end{align*}
+$$
 
-<p>Let us now apply these parentheses elimination conventions to <a class="xref" href="#tr-mts-4" data-refmode="full"></a>; observe
+Let us now apply these parentheses elimination conventions to <a class="xref" href="#tr-mts-4" data-refmode="full"></a>; observe
 that the type decorations goes away with the outer parentheses, you need
-to mentally keep track of them:</p>
+to mentally keep track of them:
 
-<div class="item" id="tr-mts-5" data-kind="example" data-label="Tree" data-title="" data-ref="Tree">
+
+
+
+
+
+
+
+
+  
+
+  <div class="item"
+       id="tr-mts-5"
+       data-kind="example"
+       data-label="Tree"
+       data-title=""
+       data-ref="Tree"
+       markdown="0">
 
     
       
@@ -809,25 +1168,44 @@ to mentally keep track of them:</p>
     
   </div>
 
-<h4 id="semantics">Semantics</h4>
 
-<p>Now it is time to give a semantics to our formal language \(L\). But before we
-embark on that task let’s preempt a nasty confusion of terminology. Below, we
+
+
+#### Semantics
+
+Now it is time to give a semantics to our formal language $$L$$. But before we
+embark on that task let's preempt a nasty confusion of terminology. Below, we
 will use the term <span class="term" id="domain">domain</span> in a sense different from the usual one. The
-usual sense of the term is “the set of input values of a function”; but we will
-use it in a second sense, according to which the domain of a function \(f\) is
-the the set of all functions that has the same type as \(f\). In this extended
-sense, the domain of the function \(f(x)=x^2\) is the set of all functions from
-\(\mathbb{R}\) to \(\mathbb{R}\). The sense will also apply to non-functional
-objects.</p>
+usual sense of the term is "the set of input values of a function"; but we will
+use it in a second sense, according to which the domain of a function $$f$$ is
+the the set of all functions that has the same type as $$f$$. In this extended
+sense, the domain of the function $$f(x)=x^2$$ is the set of all functions from
+$$\mathbb{R}$$ to $$\mathbb{R}$$. The sense will also apply to non-functional
+objects.
 
-<p>First we define a <strong>model</strong>. A model \(\mathcal{M}\) is a tuple \(\langle
-D_e,D_t,I\rangle\), where \(D_e\) is the domain of individuals (i.e. a set of
-\(e\) type entities), \(D_t\) is the domain of truth values (usually ${0,1}$),
-and \(I\) is the interpretation function. We need some more notation to
-understand the mechanics of \(I\).</p>
+First we define a **model**. A model $$\mathcal{M}$$ is a tuple $$\langle
+D_e,D_t,I\rangle$$, where $$D_e$$ is the domain of individuals (i.e. a set of
+$$e$$ type entities), $$D_t$$ is the domain of truth values (usually $\{0,1\}$),
+and $$I$$ is the interpretation function. We need some more notation to
+understand the mechanics of $$I$$.
 
-<div class="item" id="df-funcset" data-kind="definition" data-label="Notation" data-title="Set exponents" data-ref="Notation">
+
+
+
+
+
+
+
+
+  
+
+  <div class="item"
+       id="df-funcset"
+       data-kind="definition"
+       data-label="Notation"
+       data-title="Set exponents"
+       data-ref="Notation"
+       markdown="0">
 
     
       <p>Given two sets \(X\) and \(Y\), \(X^Y\) denotes the set of all functions defined from \(Y\) to \(X\).
@@ -845,32 +1223,51 @@ The notation is motivated by the fact that given two sets \(X\) and \(Y\) with c
     
   </div>
 
-<p>Given a model \(\mathcal{M}=\langle D_e,D_t,I\rangle\), the domain of any type
+
+
+
+Given a model $$\mathcal{M}=\langle D_e,D_t,I\rangle$$, the domain of any type
 of objects can be denoted using <a class="xref" href="#df-funcset" data-refmode="full"></a>. For instance, the domain of
-functions from entities to truth values is \(D_t^{D_e}\) or \(\{0,1\}^{D_e}\).
-For the domain of functions of type \((e(et))\) you will have
-\((\{0,1\}^{D_e})^{D_e}\), or for \(((et)t)\) you will have
-\(\{0,1\}^{(\{0,1\}^{D_e})}\), and in general the domain of functions of type
-\(\smtyp{\alpha}{\beta}\) is \(D_{\beta}^{D_{\alpha}}\).</p>
+functions from entities to truth values is $$D_t^{D_e}$$ or $$\{0,1\}^{D_e}$$.
+For the domain of functions of type $$(e(et))$$ you will have
+$$(\{0,1\}^{D_e})^{D_e}$$, or for $$((et)t)$$ you will have
+$$\{0,1\}^{(\{0,1\}^{D_e})}$$, and in general the domain of functions of type
+$$\smtyp{\alpha}{\beta}$$ is $$D_{\beta}^{D_{\alpha}}$$.
 
-<p>For a model \(\mathcal{M} = \langle D_e, D_t, I \rangle\) to be a model for a
-language \(L\), the interpretation function $I$ should be able to return a value
-for all the constants (logical and non-logical) of \(L\) from the domain
-corresponding to the type of the constant. In other words, \(I\) needs to be an
-effective dictionary for the vocabulary of \(L\).</p>
+For a model $$\mathcal{M} = \langle D_e, D_t, I \rangle$$ to be a model for a
+language $$L$$, the interpretation function $I$ should be able to return a value
+for all the constants (logical and non-logical) of $$L$$ from the domain
+corresponding to the type of the constant. In other words, $$I$$ needs to be an
+effective dictionary for the vocabulary of $$L$$.
 
-<p>The interpretation function that comes with the model takes care of
-constants of our language; how about the variables? The variables –
-pronouns of \(L\) – are handled via <em>the environment for evaluation</em>, a
+The interpretation function that comes with the model takes care of
+constants of our language; how about the variables? The variables --
+pronouns of $$L$$ -- are handled via *the environment for evaluation*, a
 function that maps variables of the language to corresponding objects in
-the model. Like the interpretation function \(I\), the environment,
-denoted by \(g\) maps each variable to an object with the same type. The
-fundamental difference between \(I\) and \(g\) is that the former is fixed
+the model. Like the interpretation function $$I$$, the environment,
+denoted by $$g$$ maps each variable to an object with the same type. The
+fundamental difference between $$I$$ and $$g$$ is that the former is fixed
 by the model and does not change during the course of evaluation; the
-environment on the other hand is dynamic, it gets <em>extended</em> during
-evaluation. We define the extension of an environment as follows:</p>
+environment on the other hand is dynamic, it gets *extended* during
+evaluation. We define the extension of an environment as follows:
 
-<div class="item" id="df-mt-env-ext" data-kind="definition" data-label="Notation" data-title="Environment extension" data-ref="Notation">
+
+
+
+
+
+
+
+
+  
+
+  <div class="item"
+       id="df-mt-env-ext"
+       data-kind="definition"
+       data-label="Notation"
+       data-title="Environment extension"
+       data-ref="Notation"
+       markdown="0">
 
     
       <p>Given an environment \(g\), a variable \(x\), and a constant \(c\), an extension of \(g\) is the function denoted as \(\fnex{g}{x}{c}\) which is exactly like \(g\) possibly except that it maps \(x\) to \(c\).</p>
@@ -885,13 +1282,32 @@ evaluation. We define the extension of an environment as follows:</p>
     
   </div>
 
-<p>It is time to state the semantics of \(L\) with respect to a model
-\(\mathcal{M}\) and an environment \(g\). You can think of evaluation as a
-higher order function denoted by double pipes:
-\(\interp{\psi}_{\mathcal{M},g}\) stands for the semantic evaluation of
-the expression \(\psi\) with respect to \(\mathcal{M}\) and \(g\).</p>
 
-<div class="item" id="df-mt-l0-sem" data-kind="definition" data-label="Definition" data-title="Semantics of L" data-ref="Definition">
+
+It is time to state the semantics of $$L$$ with respect to a model
+$$\mathcal{M}$$ and an environment $$g$$. You can think of evaluation as a
+higher order function denoted by double pipes:
+$$\interp{\psi}_{\mathcal{M},g}$$ stands for the semantic evaluation of
+the expression $$\psi$$ with respect to $$\mathcal{M}$$ and $$g$$.
+
+
+
+
+
+
+
+
+
+
+  
+
+  <div class="item"
+       id="df-mt-l0-sem"
+       data-kind="definition"
+       data-label="Definition"
+       data-title="Semantics of L"
+       data-ref="Definition"
+       markdown="0">
 
     
       <ol>
@@ -912,116 +1328,121 @@ the expression \(\psi\) with respect to \(\mathcal{M}\) and \(g\).</p>
     
   </div>
 
-<h4 id="example">Example</h4>
 
-<p>Let’s clarify over an example. Assume we were able to transform the sentence
-<em>Whenever Mary loves someone, there is someone who will be jealous of the person
-Mary loves</em> into the following logical form:</p>
 
-\[\begin{align*}
+
+#### Example
+
+Let's clarify over an example. Assume we were able to transform the sentence
+_Whenever Mary loves someone, there is someone who will be jealous of the person
+Mary loves_ into the following logical form:
+
+$$
+\begin{align*}
 \interpp{\forall x (\to (loves'\cnct x\cnct mary')\cnct (\exists y (jealous'\cnct x\cnct y)))}
-\end{align*}\]
+\end{align*}
+$$
 
-<p>Any propositional expression like this can be either true or false <em>with respect
-to a model</em>. Therefore, we need to specify a model.</p>
+Any propositional expression like this can be either true or false _with respect
+to a model_. Therefore, we need to specify a model.
 
-<p>Here is our model \(\mathcal{M}\) and the environment \(g\):</p>
+Here is our model $$\mathcal{M}$$ and the environment $$g$$:
 
-\[\begin{align*}
-D_e  = &amp; \{\mtob{mary,pedro,rosinante}\} \\
-D_t  = &amp; \{1,0\}\\
-I    = &amp; \{(mary',\mtob{mary}), (pedro',\mtob{pedro}),\\
-       &amp; (loves',\{(\mtob{mary},\{(\mtob{rosinante}, 1), (\mtob{pedro}, 1), (\mtob{mary}, 0)\}),\\
-       &amp; \quad\quad\quad\quad (\mtob{pedro}, \{(\mtob{rosinante}, 0), (\mtob{pedro}, 1), (\mtob{mary}, 0)\}), \\
-       &amp; \quad\quad\quad\quad (\mtob{rosinante}, \{(\mtob{rosinante}, 0), (\mtob{pedro}, 0), (\mtob{mary}, 1)\})\}), \\
-       &amp; (jealous',\{(\mtob{mary},\{(\mtob{rosinante}, 0), (\mtob{pedro}, 1), (\mtob{mary}, 0)\}),\\
-       &amp; \quad\quad\quad\quad (\mtob{pedro}, \{(\mtob{rosinante}, 1), (\mtob{pedro}, 0), (\mtob{mary}, 0)\}), \\
-       &amp; \quad\quad\quad\quad (\mtob{rosinante}, \{(\mtob{rosinante}, 0), (\mtob{pedro}, 0), (\mtob{mary}, 1)\})\})\}\\
-g    = &amp; \{(x,\mtob{rosinante}),(y,\mtob{rosinante})\}
-\end{align*}\]
+$$\begin{align*}
+D_e  = & \{\mtob{mary,pedro,rosinante}\} \\
+D_t  = & \{1,0\}\\
+I    = & \{(mary',\mtob{mary}), (pedro',\mtob{pedro}),\\
+       & (loves',\{(\mtob{mary},\{(\mtob{rosinante}, 1), (\mtob{pedro}, 1), (\mtob{mary}, 0)\}),\\
+       & \quad\quad\quad\quad (\mtob{pedro}, \{(\mtob{rosinante}, 0), (\mtob{pedro}, 1), (\mtob{mary}, 0)\}), \\
+       & \quad\quad\quad\quad (\mtob{rosinante}, \{(\mtob{rosinante}, 0), (\mtob{pedro}, 0), (\mtob{mary}, 1)\})\}), \\
+       & (jealous',\{(\mtob{mary},\{(\mtob{rosinante}, 0), (\mtob{pedro}, 1), (\mtob{mary}, 0)\}),\\
+       & \quad\quad\quad\quad (\mtob{pedro}, \{(\mtob{rosinante}, 1), (\mtob{pedro}, 0), (\mtob{mary}, 0)\}), \\
+       & \quad\quad\quad\quad (\mtob{rosinante}, \{(\mtob{rosinante}, 0), (\mtob{pedro}, 0), (\mtob{mary}, 1)\})\})\}\\
+g    = & \{(x,\mtob{rosinante}),(y,\mtob{rosinante})\}
+\end{align*}$$
 
-<p>We do not provide the interpretations of logical constants, which are
-taken to be the standard logical connectives.</p>
+We do not provide the interpretations of logical constants, which are
+taken to be the standard logical connectives.
 
-<p>The first invoked clause of <a class="xref" href="#df-mt-l0-sem" data-refmode="full"></a> is  (4):</p>
+The first invoked clause of <a class="xref" href="#df-mt-l0-sem" data-refmode="full"></a> is  (4):
 
-\[\begin{align*}
-&amp; \interpp{\forall x (\to (loves'\cnct x\cnct mary')\cnct (\exists y (jealous'\cnct x\cnct y)))} = 1 \text{ iff }, &amp;\\
-&amp; \text{for all } d \in D_e,\quad \interp{(\to (loves'\cnct x\cnct mary')\cnct (\exists y (jealous'\cnct x\cnct y)))}_{\mathcal{M},\fnex{g}{x}{d}} = 1
-\end{align*}\]
+$$\begin{align*}
+& \interpp{\forall x (\to (loves'\cnct x\cnct mary')\cnct (\exists y (jealous'\cnct x\cnct y)))} = 1 \text{ iff }, &\\
+& \text{for all } d \in D_e,\quad \interp{(\to (loves'\cnct x\cnct mary')\cnct (\exists y (jealous'\cnct x\cnct y)))}_{\mathcal{M},\fnex{g}{x}{d}} = 1
+\end{align*}$$
 
-<p>We start iterating over \(D_e\), replacing \(x\) with a model-theoretic
-object in \(D_e\) and checking whether we obtain 1 as result. First,</p>
+We start iterating over $$D_e$$, replacing $$x$$ with a model-theoretic
+object in $$D_e$$ and checking whether we obtain 1 as result. First,
 
-\[\begin{align*}
+$$\begin{align*}
 \interp{(\to (loves'\cnct x\cnct mary')\cnct (\exists y (jealous'\cnct x\cnct y)))}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}}
-\end{align*}\]
+\end{align*}$$
 
-<p>This invokes clause (3):</p>
+This invokes clause (3):
 
-\[\begin{align*}
+$$\begin{align*}
 \interp{(\to (loves'\cnct x\cnct mary')}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}} (\interp{(\exists y (jealous'\cnct x\cnct y))}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}})
-\end{align*}\]
+\end{align*}$$
 
-<p>To handle this function argument form, let us first compute the function
-part \(\interp{(\to (loves'\cnct x\cnct mary')}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}}\), which is itself a function application, invoking clause (3)
-again:</p>
+To handle this function argument form, let us first compute the function
+part $$\interp{(\to (loves'\cnct x\cnct mary')}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}}$$, which is itself a function application, invoking clause (3)
+again:
 
-\[\begin{align*}
+$$\begin{align*}
 \interp{\to}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}} (\interp{(loves' x\cnct mary')}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}})
-\end{align*}\]
+\end{align*}$$
 
-<p>Now evaluate \(\interp{(loves' x\cnct mary')}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}}\), invoking clause (3):</p>
+Now evaluate $$\interp{(loves' x\cnct mary')}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}}$$, invoking clause (3):
 
-\[\begin{align*}
+$$\begin{align*}
 \label{lovesxmary}
 \interp{(loves' x)}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}} (\interp{mary'}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}})
-\end{align*}\]
+\end{align*}$$
 
-<p>Evaluate \(\interp{(loves' x)}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}}\), once again invoking clause (3):</p>
+Evaluate $$\interp{(loves' x)}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}}$$, once again invoking clause (3):
 
-\[\begin{align*}
+$$\begin{align*}
 \label{lovesx}
 \interp{loves'}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}} (\interp{x}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}})
-\end{align*}\]
+\end{align*}$$
 
-<p>Evaluate \(\interp{x}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}}\), invoking clause (1):</p>
+Evaluate $$\interp{x}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}}$$, invoking clause (1):
 
-\[\begin{align*}
+$$\begin{align*}
 \interp{x}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}} = \fnex{g}{x}{\mtob{mary}}(x) = \mtob{mary}
-\end{align*}\]
+\end{align*}$$
 
-<p>We also have the following by clause (2),</p>
+We also have the following by clause (2),
 
-\[\begin{align*}
+$$\begin{align*}
 \interp{loves'}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}} = I(loves')
-\end{align*}\]
+\end{align*}$$
 
-<p>the evaluation step yields a function from \(e\) type objects to \(t\)
-type objects:</p>
+the evaluation step yields a function from $$e$$ type objects to $$t$$
+type objects:
 
-\[\begin{align*}
+$$\begin{align*}
 I(loves') (\mtob{mary}) \\
 = \{(\mtob{rosinante}, 1), (\mtob{pedro}, 1), (\mtob{mary}, 0)\}
-\end{align*}\]
+\end{align*}$$
 
-<p>We have,</p>
+We have,
 
-\[\begin{align*}
+$$\begin{align*}
 \interp{mary'}_{\mathcal{M},\fnex{g}{x}{\mtob{mary}}} = I(mary') = \mtob{mary}
-\end{align*}\]
+\end{align*}$$
 
-<p>Feeding this into its function, we get 0 as the value. Feeding 0
-to the interpretation of \(\to\) would yield the function
-\(\{(0,1), (1,1)\}\). The next task is to compute the value for the
+Feeding this into its function, we get 0 as the value. Feeding 0
+to the interpretation of $$\to$$ would yield the function
+$$\{(0,1), (1,1)\}$$. The next task is to compute the value for the
 consequent of the conditional with the extended environment and
-completing the iteration for \(x\mapsto \mtob{mary}\). The iteration has
-to go on until we are out of objects in \(D_e\). The completion of the
-evaluation is left as an exercise.</p>
+completing the iteration for $$x\mapsto \mtob{mary}$$. The iteration has
+to go on until we are out of objects in $$D_e$$. The completion of the
+evaluation is left as an exercise.
 
-<hr class="topic-separator" />
+<hr class="topic-separator">
 
-<p>This was a brief and dense introduction to model-theoretic interpretation. It
+This was a brief and dense introduction to model-theoretic interpretation. It
 aimed to introduce how to define a semantics for a formal language that can be
 used as a logical form for natural language expressions. The research in natural
 language morphosyntax-semantics correspondence concentrates on how to map
@@ -1032,15 +1453,18 @@ programming languages to machine executable code. There are, broadly speaking,
 two camps that differ in the role they confer to intermediary representations.
 For one camp, the logical form is theoretically superfluous. According to this
 camp, semantic theory is a direct mapping from forms to model-theoretic objects,
-and logical form is there only to make this mapping more <em>readable</em>, or less
+and logical form is there only to make this mapping more _readable_, or less
 complex to track, contributing nothing to the explanatory power of the theory.
 The other camp, on the other hand, takes logical form to be an essential part of
 the theory, where certain principles and mechanisms are defined at the level of
 logical form. In either case, the interpretation of logical forms has to be
 understood and internalized by semanticists, although it will not be part of
 their regular research practice.
-This paragraph will be justified.</p>
+This paragraph will be justified.
 
+[^1]: See below for what "constant" means.
+
+-->
 <div class="footnotes" role="doc-endnotes">
   <ol>
     <li id="fn:sap">
@@ -1088,8 +1512,17 @@ This paragraph will be justified.</p>
     <li id="fn:curry">
       <p>It seems the <a href="https://en.wikipedia.org/wiki/Currying">concept</a> is invented by <a href="https://en.wikipedia.org/wiki/Gottlob_Frege">Frege</a>, and the first published form is due to <a href="https://en.wikipedia.org/wiki/Moses_Sch%C3%B6nfinkel">Moses Schönfinkel</a>, I couldn’t figure out whether the latter was aware of the former’s invention. The operation is commonly named after <a href="https://en.wikipedia.org/wiki/Haskell_Curry">Haskell Brooks Curry</a>, but it is not him who proposed the term, and relates the concept to predecessors Frege and Schönfinkel. Incidentally, programming languages <a href="https://www.haskell.org/">Haskell</a>, <a href="https://graphics.stanford.edu/projects/brookgpu/">Brook</a> and <a href="https://www.curry-lang.org/">Curry</a> are also named after Haskell Brooks Curry. <a href="#fnref:curry" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
-    <li id="fn:jannsen">
-      <p>See <a href="https://www.sciencedirect.com/science/chapter/edited-volume/abs/pii/B9780444817143500114">Janssen (1997)</a> for the problems with this naming. <a href="#fnref:jannsen" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    <li id="fn:aspects">
+      <p>Chomsky (1965) <em>Aspects of the Theory of Syntax</em>. MIT Press, pp.22-3. <a href="#fnref:aspects" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:minpair">
+      <p>This is how linguists name their micro controlled experiments. <a href="#fnref:minpair" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:turex">
+      <p>The point may be a little hard to grasp for Turkish speakers. The English sentence is <em>John gider diye bekliyorum</em>, not <em>John’dan gitmesini bekliyorum</em>. The sentence <em>John’un gitmesini bekliyorum</em> is hard to tell which, at least in my judgement. Also note that, the “wait” reading of <em>bekle</em> – which needs to be turned off in judging the sentences – is totally absent in <em>John’dan</em> case. <a href="#fnref:turex" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:convert">
+      <p>Answers: \(persuade'(leave'john')john'speaker'\) and \(expect'(leave'john)speaker'\), to be revised later. <a href="#fnref:convert" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
   </ol>
 </div>]]></content><author><name></name></author><category term="course" /><category term="language" /><category term="semantics" /><summary type="html"><![CDATA[Basics]]></summary></entry><entry><title type="html">Language primer</title><link href="https://umutozge.github.io/posts/course/language-primer/" rel="alternate" type="text/html" title="Language primer" /><published>2026-09-29T00:00:00+03:00</published><updated>2026-09-29T00:00:00+03:00</updated><id>https://umutozge.github.io/posts/course/language-primer</id><content type="html" xml:base="https://umutozge.github.io/posts/course/language-primer/"><![CDATA[<div class="numbered">

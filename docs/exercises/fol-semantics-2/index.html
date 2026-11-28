@@ -1,0 +1,686 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.27.3 by Michael Rose
+  Copyright 2013-2025 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Quiz Bank: First-Order Logic and Model Theory in Natural Language - Umut Özge</title>
+<meta name="description" content="Quiz bank: first-order logic and model theory in natural language">
+
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Umut Özge">
+<meta property="og:title" content="Quiz Bank: First-Order Logic and Model Theory in Natural Language">
+<meta property="og:url" content="https://umutozge.github.io/exercises/fol-semantics-2/">
+
+
+  <meta property="og:description" content="Quiz bank: first-order logic and model theory in natural language">
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2026-11-28T22:48:40+03:00">
+
+
+
+
+
+
+<link rel="canonical" href="https://umutozge.github.io/exercises/fol-semantics-2/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+<script type="text/javascript">
+  const extraMacroData = {"sysm":{"def":"#1","args":1},"smtyp":{"def":"(#1#2)","args":2},"fs":{"def":"\\kern-1pt /\\kern-1pt","args":0},"bs":{"def":"\\kern-.3pt\\backslash\\kern-.2pt","args":0},"lam":{"def":"\\lambda","args":0},"interp":{"def":"\\boldsymbol{\\Vert}#1\\boldsymbol{\\Vert}","args":1},"interpp":{"def":"\\boldsymbol{\\Vert}#1\\boldsymbol{\\Vert}_{\\mathcal{M},g}","args":1},"cnct":{"def":"\\mspace{3mu}"},"fnex":{"def":"#1_{[#2\\mapsto#3]}","args":3},"mtob":{"def":"\\mathscr{#1}","args":1},"con":{"def":"\\sysm{#1}'","args":1},"tcon":{"def":"{\\sysm{#1}'_{\\scriptscriptstyle #2}}","args":2},"x":{"def":"\\lambda x","args":0},"y":{"def":"\\lambda y","args":0},"z":{"def":"\\lambda x","args":0},"E":{"def":"\\exists","args":0},"A":{"def":"\\forall","args":0},"pmatrix":{"def":"\\begin{pmatrix}#1\\end{pmatrix}","args":1},"closure":{"def":"\\mathrm{Cl}_{#1}(#2)","args":2},"sign":{"def":"\\mathsf{#1}","args":1},"lexf":{"def":"\\mathrm{lex}","args":0}};
+  const extraMacros = {};
+
+  for (const [name, val] of Object.entries(extraMacroData || {})) {
+    extraMacros[name] = val.def ? [val.def, val.args] : val;
+  }
+
+  window.MathJax = {
+    loader: {load: ['[tex]/ams', '[tex]/boldsymbol']},
+    tex: {
+      packages: {'[+]': ['ams', 'boldsymbol']},
+      tags: 'all',
+      macros: {
+        vectg: ["\\boldsymbol{#1}", 1],
+        vect: ["\\mathbf{#1}", 1],
+        softmax: ["\\operatorname{softmax}\\bigl(#1\\bigr)", 1],
+        given: "{\\mathrel{\\mkern-1mu\\mid\\mkern-1mu}}",
+        card: ["\\mid\\mkern-3mu#1\\mkern-3mu\\mid", 1],
+        ...extraMacros
+      }
+    },
+    options: {
+      tagSide: "right",
+      tagIndent: "0.8em"
+    }
+  };
+</script>
+
+
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+<link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+<link rel="shortcut icon" href="/favicon/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+<link rel="manifest" href="/favicon/site.webmanifest" />
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--numbered narrow" dir="ltr">
+    <nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+        <a class="site-title" href="/">
+          Umut Özge
+          <span class="site-subtitle">Graduate School of Informatics, METU</span>
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/posts/"
+                
+                
+              >Posts</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/categories/"
+                
+                
+              >Categories</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >Tags</a>
+            </li></ul>
+        
+        <button class="search__toggle" type="button">
+          <span class="visually-hidden">Toggle search</span>
+          <i class="fas fa-search"></i>
+        </button>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+<div id="main" role="main">
+  
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      <nav class="nav__list">
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">Toggle Menu</label>
+  <ul class="nav__items">
+    
+      
+      
+        <li>
+          
+            <span class="nav__sub-title">Courses</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/prelim/schedule/">COGS 501</a></li>
+            
+              <li><a href="/cl/schedule/">COGS 543</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <a href="/exercise/browser/"><span class="nav__sub-title">Workbooks</span></a>
+          
+
+          
+        </li>
+      
+        <li>
+          
+            <a href="/code/browser/"><span class="nav__sub-title">Code</span></a>
+          
+
+          
+        </li>
+      
+    
+  </ul>
+</nav>
+
+    
+  
+  <br/>
+  <div class="notice" role="alert">
+    <strong>Notice:</strong> Unless stated otherwise, the prose on this site is written and edited without the use of AI.
+  </div>
+  </div>
+
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Quiz Bank: First-Order Logic and Model Theory in Natural Language">
+    <meta itemprop="description" content="Quiz bank: first-order logic and model theory in natural language">
+    <meta itemprop="datePublished" content="2026-11-28T22:48:40+03:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          
+              <h1 id="page-title" class="page__title" itemprop="headline">
+                <a href="https://umutozge.github.io/exercises/fol-semantics-2/" itemprop="url">Quiz Bank: First-Order Logic and Model Theory in Natural Language
+</a>
+              </h1>
+            
+          
+          
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+        <div class="numbered">
+  <h1 class="no_toc" id="quiz-bank-first-order-logic-and-model-theory-in-natural-language">Quiz bank: first-order logic and model theory in natural language</h1>
+
+<ul id="markdown-toc">
+  <li><a href="#shared-model-mathcalm" id="markdown-toc-shared-model-mathcalm">Shared model \(\mathcal{M}\)</a></li>
+  <li><a href="#part-1-translation" id="markdown-toc-part-1-translation">Part 1: Translation</a>    <ul>
+      <li><a href="#1a-english-to-fol" id="markdown-toc-1a-english-to-fol">1A. English to FOL</a></li>
+      <li><a href="#1b-fol-to-english" id="markdown-toc-1b-fol-to-english">1B. FOL to English</a></li>
+      <li><a href="#1c-spot-the-error" id="markdown-toc-1c-spot-the-error">1C. Spot the error</a></li>
+    </ul>
+  </li>
+  <li><a href="#part-2-truth-in-a-model" id="markdown-toc-part-2-truth-in-a-model">Part 2: Truth in a model</a></li>
+  <li><a href="#part-3-countermodels-and-entailment" id="markdown-toc-part-3-countermodels-and-entailment">Part 3: Countermodels and entailment</a></li>
+  <li><a href="#part-4-changing-the-model" id="markdown-toc-part-4-changing-the-model">Part 4: Changing the model</a></li>
+  <li><a href="#answer-key" id="markdown-toc-answer-key">Answer key</a>    <ul>
+      <li><a href="#part-1" id="markdown-toc-part-1">Part 1</a></li>
+      <li><a href="#part-2" id="markdown-toc-part-2">Part 2</a></li>
+      <li><a href="#part-3" id="markdown-toc-part-3">Part 3</a></li>
+      <li><a href="#part-4" id="markdown-toc-part-4">Part 4</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="shared-model-mathcalm">Shared model \(\mathcal{M}\)</h2>
+
+<p>Domain \(D = \{a, b, c, p, q\}\) with \(a\) = Ayşe, \(b\) = Burak, \(c\) = Can, \(p\) = a novel, \(q\) = a dictionary.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Extension in \(\mathcal{M}\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>\(S\)</td>
+      <td>is a student</td>
+      <td>\(\{a, b\}\)</td>
+    </tr>
+    <tr>
+      <td>\(P\)</td>
+      <td>is a professor</td>
+      <td>\(\{c\}\)</td>
+    </tr>
+    <tr>
+      <td>\(B\)</td>
+      <td>is a book</td>
+      <td>\(\{p, q\}\)</td>
+    </tr>
+    <tr>
+      <td>\(R\)</td>
+      <td>reads</td>
+      <td>\(\{(a,p), (b,p), (b,q)\}\)</td>
+    </tr>
+    <tr>
+      <td>\(L\)</td>
+      <td>likes</td>
+      <td>\(\{(a,c), (b,c), (c,a)\}\)</td>
+    </tr>
+    <tr>
+      <td>\(W\)</td>
+      <td>wrote</td>
+      <td>\(\{(c,p)\}\)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Further symbols for translation tasks: \(D(x)\) = dictionary, \(O(x,y)\) = owns, constants \(a\), \(c\).</p>
+
+<h2 id="part-1-translation">Part 1: Translation</h2>
+
+<h3 id="1a-english-to-fol">1A. English to FOL</h3>
+
+<ol>
+  <li>Every student reads some book.</li>
+  <li>Some book is read by every student. How does it differ from item 1?</li>
+  <li>No student likes every professor.</li>
+  <li>Only students read dictionaries.</li>
+  <li>Exactly one student likes Can.</li>
+  <li>At least two students read the same book.</li>
+  <li>Every student who owns a book reads it. (Donkey sentence: which quantifier does “a book” need, and why?)</li>
+  <li>The professor wrote a book. (Use Russell’s analysis of the definite description.)</li>
+  <li>“Every student likes a professor.” Give both readings and a situation where they differ.</li>
+  <li>All students except Ayşe read a book.</li>
+</ol>
+
+<h3 id="1b-fol-to-english">1B. FOL to English</h3>
+
+<ol>
+  <li>
+\[\exists x\,(S(x) \land \forall y\,(B(y) \to R(x,y)))\]
+  </li>
+  <li>
+\[\forall x\,(P(x) \to \neg\exists y\,(S(y) \land L(x,y) \land \neg L(y,x)))\]
+  </li>
+  <li>
+\[\forall x\,\forall y\,(L(x,y) \to \neg R(x,y))\]
+  </li>
+</ol>
+
+<h3 id="1c-spot-the-error">1C. Spot the error</h3>
+
+<ol>
+  <li>“Every student reads a book” is rendered as \(\forall x\,(S(x) \land \exists y\,(B(y) \land R(x,y)))\). What is wrong?</li>
+  <li>“Some student is lazy” is rendered as \(\exists x\,(S(x) \to \mathit{Lazy}(x))\). What is wrong?</li>
+</ol>
+
+<h2 id="part-2-truth-in-a-model">Part 2: Truth in a model</h2>
+
+<p>Decide whether each formula is true in \(\mathcal{M}\) and justify with witnesses or counterexamples.</p>
+
+<ol>
+  <li>
+\[\forall x\,(S(x) \to \exists y\,(B(y) \land R(x,y)))\]
+  </li>
+  <li>
+\[\exists y\,(B(y) \land \forall x\,(S(x) \to R(x,y)))\]
+  </li>
+  <li>
+\[\exists x\,(S(x) \land \forall y\,(B(y) \to R(x,y)))\]
+  </li>
+  <li>
+\[\forall y\,(B(y) \to \exists x\,(S(x) \land R(x,y)))\]
+  </li>
+  <li>
+\[\exists x\,\exists y\,(L(x,y) \land L(y,x))\]
+  </li>
+  <li>
+\[\forall x\,(S(x) \to \exists y\,(P(y) \land L(x,y) \land \neg L(y,x)))\]
+  </li>
+  <li>
+\[\exists x\,\forall y\,L(x,y)\]
+  </li>
+  <li>
+\[\forall x\,\exists y\,L(x,y)\]
+  </li>
+  <li>
+\[\forall x\,(R(x,p) \to S(x))\]
+  </li>
+  <li>\(\forall x\,(S(x) \land P(x) \to \bot)\) (Why is this true in \(\mathcal{M}\) even though it looks strange?)</li>
+  <li>For the open formula \(\varphi(x) = \exists y\,(B(y) \land R(x,y))\), list all assignments of \(x\) that satisfy it.</li>
+</ol>
+
+<h2 id="part-3-countermodels-and-entailment">Part 3: Countermodels and entailment</h2>
+
+<ol>
+  <li>Give a model falsifying \(\forall x\,(S(x) \to \exists y\,(B(y) \land R(x,y)))\).</li>
+  <li>Show that \(\forall x\,\exists y\,R(x,y) \not\models \exists y\,\forall x\,R(x,y)\) by giving a countermodel. Describe it in plain English too.</li>
+  <li>Show that \(\exists x\,S(x) \land \exists x\,P(x) \not\models \exists x\,(S(x) \land P(x))\).</li>
+  <li>Give a finite model of \(\forall x\,\exists y\,L(x,y) \land \neg\exists x\,L(x,x)\). What is the smallest possible domain size?</li>
+  <li>Does \(\forall x\,(S(x) \to R(x,x)) \models \exists x\,R(x,x)\)? Explain.</li>
+  <li>Does \(\exists x\,\forall y\,R(x,y) \models \forall y\,\exists x\,R(x,y)\)? Prove or refute.</li>
+  <li>Give a model where “Every student reads a book” is true but “Every book is read by a student” is false.</li>
+  <li>Write a sentence (with \(=\)) true exactly in models with exactly two elements, and give one model.</li>
+</ol>
+
+<h2 id="part-4-changing-the-model">Part 4: Changing the model</h2>
+
+<p>Start from \(\mathcal{M}\) and make the smallest change asked for.</p>
+
+<ol>
+  <li>Formula 21 is false. Change only \(L\) to make it true.</li>
+  <li>Formula 18 is true. Remove one tuple from \(R\) to make it false. Which single removals do not work, and why?</li>
+  <li>Change only \(W\) so that “Every book was written by a professor” becomes true.</li>
+  <li>Change only the extension of \(P\) so that \(\forall x\,(S(x) \to \exists y\,(P(y) \land L(x,y)))\) becomes false.</li>
+  <li>Can you falsify formula 20 by changing only \(S\)? Why or why not?</li>
+  <li>Add a new element \(e\) that belongs to no predicate. Which of these change truth value: (i) \(\forall x\,(S(x) \to \exists y\,(B(y) \land R(x,y)))\), (ii) \(\forall x\,(B(x) \lor S(x) \lor P(x))\)?</li>
+  <li>Make formula 22 true by adding as few tuples as possible.</li>
+</ol>
+
+<h2 id="answer-key">Answer key</h2>
+
+<h3 id="part-1">Part 1</h3>
+
+<ol>
+  <li>
+\[\forall x\,(S(x) \to \exists y\,(B(y) \land R(x,y)))\]
+  </li>
+  <li>\(\exists y\,(B(y) \land \forall x\,(S(x) \to R(x,y)))\). It is strictly stronger: item 1 allows different books per student.</li>
+  <li>
+\[\neg\exists x\,(S(x) \land \forall y\,(P(y) \to L(x,y)))\]
+  </li>
+  <li>
+\[\forall x\,(\exists y\,(D(y) \land R(x,y)) \to S(x))\]
+  </li>
+  <li>
+\[\exists x\,(S(x) \land L(x,c) \land \forall y\,((S(y) \land L(y,c)) \to y = x))\]
+  </li>
+  <li>
+\[\exists x\,\exists y\,\exists z\,(S(x) \land S(y) \land x \neq y \land B(z) \land R(x,z) \land R(y,z))\]
+  </li>
+  <li>\(\forall x\,\forall y\,((S(x) \land B(y) \land O(x,y)) \to R(x,y))\). A universal reading is needed; \(\exists\) in the antecedent would leave \(y\) unbound in the consequent.</li>
+  <li>
+\[\exists x\,(P(x) \land \forall y\,(P(y) \to y = x) \land \exists z\,(B(z) \land W(x,z)))\]
+  </li>
+  <li>Surface scope: \(\forall x\,(S(x) \to \exists y\,(P(y) \land L(x,y)))\). Inverse scope: \(\exists y\,(P(y) \land \forall x\,(S(x) \to L(x,y)))\). They differ when each student likes a different professor.</li>
+  <li>\(\forall x\,((S(x) \land x \neq a) \to \exists y\,(B(y) \land R(x,y)))\). Optionally add that Ayşe reads no book, depending on whether “except” implies it.</li>
+  <li>Some student reads every book.</li>
+  <li>No professor likes a student who does not like them back.</li>
+  <li>Nobody reads anyone they like (people never like what they read).</li>
+  <li>The conjunction forces everything to be a student. It should use \(\to\) under \(\forall\).</li>
+  <li>It is true whenever anything is not a student. It should use \(\land\) under \(\exists\).</li>
+</ol>
+
+<h3 id="part-2">Part 2</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Value</th>
+      <th>Reason</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>16</td>
+      <td>True</td>
+      <td>\(a\) reads \(p\), \(b\) reads \(p\)</td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>True</td>
+      <td>\(p\) is read by both students</td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>True</td>
+      <td>\(b\) reads \(p\) and \(q\)</td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td>True</td>
+      <td>\(p\) by \(a\), \(q\) by \(b\)</td>
+    </tr>
+    <tr>
+      <td>20</td>
+      <td>True</td>
+      <td>\(a\) and \(c\) like each other</td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>False</td>
+      <td>for \(a\), the only liked professor \(c\) likes \(a\) back</td>
+    </tr>
+    <tr>
+      <td>22</td>
+      <td>False</td>
+      <td>nobody likes everything, themselves included</td>
+    </tr>
+    <tr>
+      <td>23</td>
+      <td>False</td>
+      <td>\(p\) and \(q\) like nobody</td>
+    </tr>
+    <tr>
+      <td>24</td>
+      <td>True</td>
+      <td>only \(a\) and \(b\) read \(p\)</td>
+    </tr>
+    <tr>
+      <td>25</td>
+      <td>True</td>
+      <td>no element is both student and professor</td>
+    </tr>
+    <tr>
+      <td>26</td>
+      <td>\(x \mapsto a\), \(x \mapsto b\)</td>
+      <td>they read some book</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="part-3">Part 3</h3>
+
+<ol>
+  <li>One student, no books, empty \(R\) (or a student who reads nothing).</li>
+  <li>Take \(D = \{1,2,3,4\}\) and \(R = \{(1,3), (2,4)\}\). Every element of \(\{1,2\}\) has an \(R\)-successor, but no single element is read by both.</li>
+  <li>Domain \(\{1,2\}\), \(S = \{1\}\), \(P = \{2\}\).</li>
+  <li>Domain \(\{1,2\}\), \(L = \{(1,2),(2,1)\}\). A one-element domain is impossible, so the minimum is 2.</li>
+  <li>No. Take a model with empty \(S\) and empty \(R\); the premise is vacuously true, the conclusion false.</li>
+  <li>Yes. If some \(x_0\) is related by \(R\) to every \(y\), then every \(y\) has an \(x\) (namely \(x_0\)) with \(R(x,y)\).</li>
+  <li>Students \(\{s\}\), books \(\{k_1, k_2\}\), \(R = \{(s, k_1)\}\).</li>
+  <li>\(\exists x\,\exists y\,(x \neq y) \land \neg\exists x\,\exists y\,\exists z\,(x \neq y \land y \neq z \land x \neq z)\). Model: any 2-element set.</li>
+</ol>
+
+<h3 id="part-4">Part 4</h3>
+
+<ol>
+  <li>Delete \((c,a)\) from \(L\). Then \(a\) likes \(c\) without being liked back, and \(b\) likes \(c\) the same way.</li>
+  <li>Remove \((b,p)\) or \((b,q)\). Removing \((a,p)\) does not work because \(b\) still witnesses the formula.</li>
+  <li>Add \((c,q)\) to \(W\).</li>
+  <li>Make \(P\) empty. Students exist, but nobody they like is a professor.</li>
+  <li>No. Formula 20 does not mention \(S\), so changing \(S\) cannot affect it.</li>
+  <li>(i) does not change, since \(e\) is not a student. (ii) changes from true to false, since \(e\) is none of the three.</li>
+  <li>Pick \(c\) as the witness. It already likes \(a\), so add \((c,b)\), \((c,c)\), \((c,p)\), \((c,q)\): four new tuples.</li>
+</ol>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+  // Build a map of id → { label, number }
+  const itemMap = {};
+  document.querySelectorAll('.numbered').forEach(container => {
+    let count = 0;
+    container.querySelectorAll('.item').forEach(item => {
+      if (!item.id) return;
+      count++;
+      itemMap[item.id] = {
+        label: item.dataset.label ?? 'Item',
+        number: count
+      };
+    });
+  });
+
+  // Fill in all cross-reference links
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    const id = link.getAttribute('href').slice(1);
+    if (itemMap[id]) {
+      const { label, number } = itemMap[id];
+      // Only replace if the author left it empty, or always replace
+      if (!link.textContent.trim()) {
+        link.textContent = `${label} ${number}`;
+      }
+    }
+  });
+});
+</script>
+</div>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+
+        
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2026-11-28T22:48:40+03:00">2026-11-28</time></p>
+
+      </footer>
+
+      
+
+      
+  <nav class="pagination">
+    
+      <a href="/exercises/firststeps/" class="pagination--pager" title="First steps">Previous</a>
+    
+    
+      <a href="/exercises/fol-semantics-3/" class="pagination--pager" title="Quiz Bank: First-Order Logic and Model Theory in Natural Language (Montagovian notation)">Next</a>
+    
+  </nav>
+
+
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+      <div class="search-content">
+        <div class="search-content__inner-wrap"><form class="search-content__form" onkeydown="return event.key != 'Enter';" role="search">
+    <label class="sr-only" for="search">
+      Enter your search term...
+    </label>
+    <input type="search" id="search" class="search-input" tabindex="-1" placeholder="Enter your search term..." />
+  </form>
+  <div id="results" class="results"></div></div>
+
+      </div>
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://umutozge.github.io">Umut Özge</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+<script src="/assets/js/lunr/lunr.min.js"></script>
+<script src="/assets/js/lunr/lunr-store.js"></script>
+<script src="/assets/js/lunr/lunr-en.js"></script>
+
+
+
+
+
+
+    <script>
+  document.documentElement.dataset.refsUrl = "/refs.json";
+</script>
+<script src="/assets/js/refs.js"></script>
+  </body>
+</html>

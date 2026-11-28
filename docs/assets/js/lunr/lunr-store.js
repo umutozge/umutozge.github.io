@@ -209,6 +209,12 @@ var store = [{
         "url": "/exams/2026-11-16-501-quiz/",
         "teaser": null
       },{
+        "title": "543 Quiz",
+        "excerpt":" ","categories": [],
+        "tags": [],
+        "url": "/exams/2026-11-24-543-quiz/",
+        "teaser": null
+      },{
         "title": "Basic probability",
         "excerpt":"Define flip(p) that returns True with probability p and False with probability (1-p). The only built-in you can use is random.random: &gt;&gt;&gt; import random &gt;&gt;&gt; random.random() # returns a number in [0,1) 0.4013560344771465 which returns a uniformly distributed number in the interval [0,1). You cannot specify any parameters to random.random()....","categories": [],
         "tags": ["probability"],
@@ -239,8 +245,20 @@ var store = [{
         "url": "/exercises/firststeps/",
         "teaser": null
       },{
+        "title": "Quiz Bank: First-Order Logic and Model Theory in Natural Language",
+        "excerpt":"Quiz bank: first-order logic and model theory in natural language Shared model \\(\\mathcal{M}\\) Part 1: Translation 1A. English to FOL 1B. FOL to English 1C. Spot the error Part 2: Truth in a model Part 3: Countermodels and entailment Part 4: Changing the model Answer key Part 1 Part 2...","categories": [],
+        "tags": [],
+        "url": "/exercises/fol-semantics-2/",
+        "teaser": null
+      },{
+        "title": "Quiz Bank: First-Order Logic and Model Theory in Natural Language (Montagovian notation)",
+        "excerpt":"Quiz bank: first-order logic and model theory in natural language Notation Shared model \\(\\mathcal{M}\\) Part 1: Translation 1A. English to FOL 1B. FOL to English 1C. Spot the error Part 2: Truth in a model Part 3: Countermodels and entailment Part 4: Changing the model Answer key Part 1 Part...","categories": [],
+        "tags": [],
+        "url": "/exercises/fol-semantics-3/",
+        "teaser": null
+      },{
         "title": "First-order logic (semantics)",
-        "excerpt":"\\(\\mathcal{M} = \\langle E, \\{0,1\\}, \\lexf\\rangle\\) with domain: \\[\\begin{align*} E &amp;= \\{a,b,c,d,e\\}\\\\ \\lexf(\\con{anna}) &amp;= a\\\\ \\lexf(\\con{ben}) &amp;= b\\\\ \\lexf(\\con{cara}) &amp;= c\\\\ \\lexf(\\con{student}) &amp;= \\{a,b\\}\\\\ \\lexf(\\con{linguist}) &amp;= \\{b,c\\}\\\\ \\lexf(\\con{book}) &amp;= \\{d,e\\}\\\\ \\lexf(\\con{admire}) &amp;= \\{(a,b),(b,c),(c,d)\\}\\\\ \\lexf(\\con{read}) &amp;= \\{(a,d),(b,e),(c,d),(a,e)\\}\\\\ \\lexf(\\con{recommend}) &amp;= \\{(a,d),(c,a),(c,d)\\}\\\\ \\end{align*}\\] Environment: \\[\\begin{align*} g=\\lbrace (x,a), (y,b)\\rbrace \\end{align*}\\] State whether each atomic...","categories": [],
+        "excerpt":"Notation: Constants carry a prime: \\(\\mathit{student}'\\), \\(\\mathit{read}'\\), \\(a'\\). Variables are single characters: \\(x, y, z\\). Application is Montagovian and left-associative, so \\(\\mathit{read}'yx\\) abbreviates \\(((\\mathit{read}'\\,y)\\,x)\\). Arguments are in reverse order: the object comes first and the subject last. So \\(\\mathit{like}'yx\\) means “\\(x\\) likes \\(y\\)”. A dot marks the scope of a...","categories": [],
         "tags": ["language","semantics","logic"],
         "url": "/exercises/fol-semantics/",
         "teaser": null
@@ -360,7 +378,7 @@ var store = [{
         "teaser": null
       },{
         "title": "Semantic types",
-        "excerpt":"Given a set \\(T\\) of basic semantic types.      \\(\\tau\\) is a semantic type if \\(\\tau \\in T\\).   If \\(\\tau_1\\) and \\(\\tau_2\\) are semantic types, then \\(\\smtyp{\\tau_1}{\\tau_2}\\) is a semantic type.   Nothing else is a semantic type.  ","categories": [],
+        "excerpt":"Let \\(A\\) be the set of basic semantic types, the set \\(T\\) of semantic types is the smallest set such that,      \\(A\\subset T\\)   If \\(t_1, t_2\\in T\\) , then \\((t_1t_2)\\in T\\)  ","categories": [],
         "tags": [],
         "url": "/items/df-sem-types/",
         "teaser": null
@@ -468,6 +486,12 @@ var store = [{
         "teaser": null
       },{
         "title": "A simple model",
+        "excerpt":"Domain \\(D = \\{a, b, c, p, q\\}\\) where \\(a\\) = Ayşe, \\(b\\) = Burak, \\(c\\) = Can, \\(p\\) = a novel, \\(q\\) = a dictionary. The individual constants \\(a', b', c', p', q'\\) denote \\(a, b, c, p, q\\) respectively. Constant Meaning Extension in \\(\\mathcal{M}\\) \\(\\mathit{student}'\\) is a student...","categories": [],
+        "tags": [],
+        "url": "/items/eg-model-prof/",
+        "teaser": null
+      },{
+        "title": "A simple model",
         "excerpt":"\\(\\mathcal{M} = \\langle E, \\{0,1\\}, \\lexf\\rangle\\) with domain:   \\[\\begin{align*} E &amp;= \\{a,b,c,d,e\\}\\\\ \\lexf(\\con{anna}) &amp;= a\\\\ \\lexf(\\con{ben}) &amp;= b\\\\ \\lexf(\\con{cara}) &amp;= c\\\\ \\lexf(\\con{student}) &amp;= \\{a,b\\}\\\\ \\lexf(\\con{linguist}) &amp;= \\{b,c\\}\\\\ \\lexf(\\con{book}) &amp;= \\{d,e\\}\\\\ \\lexf(\\con{admire}) &amp;= \\{(a,b),(b,c),(c,d)\\}\\\\ \\lexf(\\con{read}) &amp;= \\{(a,d),(b,e),(c,d),(a,e)\\}\\\\ \\lexf(\\con{recommend}) &amp;= \\{(a,d),(c,a),(c,d)\\}\\\\ \\end{align*}\\]  Environment:   \\[\\begin{align*} g=\\lbrace (x,a), (y,b)\\rbrace \\end{align*}\\] ","categories": [],
         "tags": [],
         "url": "/items/eg-simple-model/",
@@ -545,10 +569,28 @@ var store = [{
         "url": "/items/ex-ccg-derivation/",
         "teaser": null
       },{
+        "title": "English to FOL",
+        "excerpt":"Translate the following to FOL using the vocabulary of Every student reads some book. Some book is read by every student. How does it differ from item 1? No student likes every professor. Only students read dictionaries. Exactly one student likes Can. (Use the constant \\(c'\\).) At least two students...","categories": [],
+        "tags": [],
+        "url": "/items/ex-eng2fol-prof/",
+        "teaser": null
+      },{
+        "title": "Countermodels and entailment",
+        "excerpt":"A formula \\(\\phi\\) entails a formula \\(\\psi\\), denoted by \\(\\phi\\models\\psi\\), if and only if every model that satisfies \\(\\phi\\) also satisfies \\(\\psi\\). Otherwise, \\(\\phi\\) does not entail \\(\\psi\\), denoted by \\(\\phi\\not\\models\\psi\\). Give a model falsifying \\(\\forall x.{student}'x \\to \\exists y.{book}'y \\land {read}'yx\\). Show that \\(\\forall x.\\exists y.{read}'yx \\not\\models \\exists y.\\forall...","categories": [],
+        "tags": [],
+        "url": "/items/ex-countermodels/",
+        "teaser": null
+      },{
         "title": "FOL basics",
         "excerpt":"State whether each atomic formula is true or false in @@xref eg-simple-model@@: \\[\\begin{gather*} \\con{student}\\con{anna}\\\\ \\con{book}\\con{anna}\\\\ \\con{linguist}\\con{cara}\\\\ \\con{admire}\\con{ben}\\con{anna}\\\\ \\con{admire}\\con{anna}\\con{ben}\\\\ \\end{gather*}\\] Evaluate the following formulas in @@xref eg-simple-model@@. \\[\\begin{gather*} \\exists x.\\con{student}x\\\\ \\forall x.\\con{student}x \\rightarrow \\con{linguist}x\\\\ \\exists x.\\con{student}x \\land \\con{linguist}x\\\\ \\forall x.\\con{book}x \\rightarrow \\con{student}x\\\\ \\exists x\\forall y. \\con{admire}y\\cnct x\\\\ \\con{student}x\\\\ \\con{linguist}x\\\\ \\exists x.\\con{admire}x\\cnct...","categories": [],
         "tags": [],
         "url": "/items/ex-fol-basics/",
+        "teaser": null
+      },{
+        "title": "FOL to English",
+        "excerpt":"Express the following in English, using       \\(\\exists x.\\,\\mathit{student}'x \\land \\forall y.\\,\\mathit{book}'y \\to \\mathit{read}'yx\\);   \\(\\forall x.\\,\\mathit{prof}'x \\to \\lnot\\exists y.\\,\\mathit{student}'y \\land \\mathit{like}'yx \\land \\lnot \\mathit{like}'xy\\);   \\(\\forall x.\\,\\forall y.\\,\\mathit{like}'yx \\to \\lnot \\mathit{read}'yx\\).  ","categories": [],
+        "tags": [],
+        "url": "/items/ex-fol2eng-prof/",
         "teaser": null
       },{
         "title": "Basics",
@@ -599,8 +641,14 @@ var store = [{
         "url": "/items/ex-model-manipulation/",
         "teaser": null
       },{
+        "title": "Model manipulation",
+        "excerpt":"Use . Formula \\(\\forall x.{student}'x \\to \\exists y.\\mathit{prof}'y \\land \\mathit{like}'yx \\land \\lnot \\mathit{like}'xy\\) is false. Change only \\({like}'\\) to make it true. Formula \\(\\exists x.\\,\\mathit{student}'x \\land \\forall y.\\,\\mathit{book}'y \\to \\mathit{read}'yx\\) is true. Remove one pair from \\({read}'\\) to make it false. Which single removals do not work, and why? Change...","categories": [],
+        "tags": [],
+        "url": "/items/ex-model-manipulation-prof/",
+        "teaser": null
+      },{
         "title": "Model theory basics",
-        "excerpt":"State whether each atomic formula is true or false in : \\[\\begin{gather*} \\con{student}\\con{anna}\\\\ \\con{book}\\con{anna}\\\\ \\con{linguist}\\con{cara}\\\\ \\con{admire}\\con{ben}\\con{anna}\\\\ \\con{admire}\\con{anna}\\con{ben}\\\\ \\end{gather*}\\] Evaluate the following formulas in . \\[\\begin{gather*} \\exists x.\\con{student}x\\\\ \\forall x.\\con{student}x \\rightarrow \\con{linguist}x\\\\ \\exists x.\\con{student}x \\land \\con{linguist}x\\\\ \\forall x.\\con{book}x \\rightarrow \\con{student}x\\\\ \\exists x\\forall y. \\con{admire}y\\cnct x\\\\ \\con{student}x\\\\ \\con{linguist}x\\\\ \\exists x.\\con{admire}x\\cnct y\\\\ \\end{gather*}\\]...","categories": [],
+        "excerpt":"State whether each atomic formula is true or false in : \\( \\con{student}\\con{anna} \\) \\( \\con{book}\\con{anna} \\) \\(\\con{linguist}\\con{cara}\\) \\(\\con{admire}\\con{ben}\\con{anna}\\) \\(\\con{admire}\\con{anna}\\con{ben}\\) Evaluate the following formulas in . \\[\\begin{gather*} \\exists x.\\con{student}x\\\\ \\forall x.\\con{student}x \\rightarrow \\con{linguist}x\\\\ \\exists x.\\con{student}x \\land \\con{linguist}x\\\\ \\forall x.\\con{book}x \\rightarrow \\con{student}x\\\\ \\exists x\\forall y. \\con{admire}y\\cnct x\\\\ \\con{student}x\\\\ \\con{linguist}x\\\\ \\exists x.\\con{admire}x\\cnct...","categories": [],
         "tags": [],
         "url": "/items/ex-model-theory-basics/",
         "teaser": null
@@ -617,6 +665,12 @@ var store = [{
         "url": "/items/ex-pl-room/",
         "teaser": null
       },{
+        "title": "Rock, paper, scissors",
+        "excerpt":"Let \\(A = \\{R,P,S\\}\\), representing rock, paper, stone, respectively. Juxtaposition of two elements of \\(A\\) is the function \\(f\\) for “fight” with type \\(A\\times A\\mapsto A\\) working according to the universal rules of the game, with one exception: when there is a tie the fight is not repeated, but one...","categories": [],
+        "tags": [],
+        "url": "/items/ex-rock-paper-scissors/",
+        "teaser": null
+      },{
         "title": "&quot;Telescope&quot; sentences",
         "excerpt":"You are given the following grammar: S -&gt; NP VP NP -&gt; Det N | Det N PP VP -&gt; V NP | VP PP PP -&gt; P NP Det -&gt; 'the' | 'a' N -&gt; 'dog' | 'owner' | 'leash' V -&gt; 'found' P -&gt; 'with' Draw all the...","categories": [],
         "tags": [],
@@ -627,6 +681,12 @@ var store = [{
         "excerpt":"You are given the following grammar: S -&gt; NP VP NP -&gt; Det N VP -&gt; V VP -&gt; V NP Det -&gt; 'every' | 'a' | 'the' | 'some' N -&gt; 'student' | 'professor' | 'dog' V -&gt; 'walks' | 'saw' | 'talks' Extend your grammar so that you...","categories": [],
         "tags": [],
         "url": "/items/ex-subcat/",
+        "teaser": null
+      },{
+        "title": "Truth in a model",
+        "excerpt":"Check the truth of the following in . \\(\\forall x.{student}’x \\to \\exists y.{book}’y \\land {read}’yx\\) \\(\\exists y.{book}’y \\land \\forall x.{student}’x \\to {read}’yx\\) \\(\\exists x.{student}’x \\land \\forall y.{book}’y \\to {read}’yx\\) \\(\\forall y.{book}’y \\to \\exists x.{student}’x \\land {read}’yx\\) \\(\\exists x.\\exists y.{like}’yx \\land {like}’xy\\) \\(\\forall x.{student}’x \\to \\exists y.{prof}’y \\land {like}’yx \\land \\lnot...","categories": [],
+        "tags": [],
+        "url": "/items/ex-truth-in-model-prof/",
         "teaser": null
       },{
         "title": "Peano comparison",
@@ -1337,8 +1397,17 @@ var store = [{
     "title": "Solution: Lexicon to derivation",
     "excerpt":"@@svg|ex-ccg-derivation-1@@ @@svg|ex-ccg-derivation-2@@ @@svg|ex-ccg-derivation-3@@ @@svg|ex-ccg-derivation-4@@            Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-ccg-derivation/"
   },{
+    "title": "Solution: English to FOL",
+    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-eng2fol-prof/"
+  },{
+    "title": "Solution: Countermodels and entailment",
+    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-countermodels/"
+  },{
     "title": "Solution: FOL basics",
     "excerpt":"1. You have two predicates $p$ and $q$. Express the following situations in first order logic: 1. there is no $$p$$ that is not also $$q$$. @@math_item|content=$$\\forall x.px\\cond qx$$@@ 1. there is exactly one $$p$$. @@math_item|content=$$\\exists x.px\\land \\forall y. py \\cond y = x$$@@ 1. there are exactly two $p$s....","url": "https://umutozge.github.io/solutions/ex-fol-basics/"
+  },{
+    "title": "Solution: FOL to English",
+    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-fol2eng-prof/"
   },{
     "title": "Solution: Basics",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-lambda-basics/"
@@ -1364,6 +1433,9 @@ var store = [{
     "title": "Solution: Model manipulation",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-model-manipulation/"
   },{
+    "title": "Solution: Model manipulation",
+    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-model-manipulation-prof/"
+  },{
     "title": "Solution: Model theory basics",
     "excerpt":"1. State whether each atomic formula is true or false in @@xref|eg-simple-model@@: $$ \\begin{gather*} \\con{student}\\con{anna}\\quad\\checkmark \\\\ \\con{book}\\con{anna}\\quad\\times\\\\ \\con{linguist}\\con{cara}\\quad\\checkmark\\\\ \\con{admire}\\con{ben}\\con{anna}\\quad\\checkmark\\\\ \\con{admire}\\con{anna}\\con{ben}\\quad\\times\\\\ \\end{gather*} $$ 1. Evaluate the following formulas in @@xref|eg-simple-model@@. $$ \\begin{gather*} \\interp{\\exists x.\\con{student}x} = 1\\\\ \\interp{\\forall x.\\con{student}x \\rightarrow \\con{linguist}x} = 0\\\\ \\interp{\\exists x.\\con{student}x \\land \\con{linguist}x} = 1\\\\ \\interp{\\forall x.\\con{book}x \\rightarrow...","url": "https://umutozge.github.io/solutions/ex-model-theory-basics/"
   },{
@@ -1373,11 +1445,17 @@ var store = [{
     "title": "Solution: The dark room",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-pl-room/"
   },{
+    "title": "Solution: Rock, paper, scissors",
+    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-rock-paper-scissors/"
+  },{
     "title": "Solution: &quot;Telescope&quot; sentences",
     "excerpt":"```python from coursepy.lang.parsing import make_parser, make_cfg grammar_text = \"\"\" S -> NP VP NP -> Det N | Det N PP VP -> V NP | VP PP PP -> P NP Det -> 'the' | 'a' N -> 'dog' | 'owner' | 'leash' V -> 'found' P -> 'with'...","url": "https://umutozge.github.io/solutions/ex-simple-pst/"
   },{
     "title": "Solution: Subcategorization",
     "excerpt":"```python from coursepy.lang.parsing import make_parser, make_cfg ``` **Part 1:** Extend your grammar so that you can parse sentences like _Every student saw a dog with a telescope_, with its two readings (i.e., the one in which the dog has a telescope, and the one in which the student has a...","url": "https://umutozge.github.io/solutions/ex-subcat/"
+  },{
+    "title": "Solution: Truth in a model",
+    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-truth-in-model-prof/"
   },{
     "title": "Solution: Peano comparison",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-peano-comp/"

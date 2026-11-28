@@ -11,7 +11,7 @@
     <meta charset="utf-8">
 
 <!-- begin _includes/seo.html --><title>First-order logic (semantics) - Umut Özge</title>
-<meta name="description" content="Exercises on model-theoretic semantics, FOL, and lambda calculus for a computational semantics course">
+<meta name="description" content="Exercises on first-order logic semantics.">
 
 
 
@@ -22,7 +22,7 @@
 <meta property="og:url" content="https://umutozge.github.io/exercises/fol-semantics/">
 
 
-  <meta property="og:description" content="Exercises on model-theoretic semantics, FOL, and lambda calculus for a computational semantics course">
+  <meta property="og:description" content="Exercises on first-order logic semantics.">
 
 
 
@@ -30,7 +30,7 @@
 
 
 
-  <meta property="article:published_time" content="2026-11-23T22:07:36+03:00">
+  <meta property="article:published_time" content="2026-11-28T22:48:40+03:00">
 
 
 
@@ -112,7 +112,7 @@
 
   </head>
 
-  <body class="layout--numbered narrow" dir="ltr">
+  <body class="layout--numbered wide" dir="ltr">
     <nav class="skip-links">
   <ul>
     <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
@@ -243,8 +243,8 @@
 
   <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
     <meta itemprop="headline" content="First-order logic (semantics)">
-    <meta itemprop="description" content="Exercises on model-theoretic semantics, FOL, and lambda calculus for a computational semantics course">
-    <meta itemprop="datePublished" content="2026-11-23T22:07:36+03:00">
+    <meta itemprop="description" content="Exercises on first-order logic semantics.">
+    <meta itemprop="datePublished" content="2026-11-28T22:48:40+03:00">
     
 
     <div class="page__inner-wrap">
@@ -266,7 +266,17 @@
       <section class="page__content" itemprop="text">
         
         <div class="numbered">
-  
+  <div class="notice--info">
+  <p><strong>Notation:</strong></p>
+  <ul>
+    <li>Constants carry a prime: \(\mathit{student}'\), \(\mathit{read}'\), \(a'\). Variables are single characters: \(x, y, z\).</li>
+    <li>Application is Montagovian and left-associative, so \(\mathit{read}'yx\) abbreviates \(((\mathit{read}'\,y)\,x)\). Arguments are in <strong>reverse order</strong>: the object comes first and the subject last. So \(\mathit{like}'yx\) means “\(x\) likes \(y\)”.</li>
+    <li>A dot marks the scope of a quantifier, which extends as far right as possible, up to the closing parenthesis or the end of the formula: \(\forall x.\,\mathit{student}'x \to \exists y.\,\mathit{prof}'y \land \mathit{like}'yx\).</li>
+    <li>Binding strength, strongest first: \(\lnot\), \(\land\) and \(\lor\), \(\to\). Use parentheses wherever a quantifier’s scope must be cut short, for example \((\exists x.\,\mathit{student}'x) \land (\exists x.\,\mathit{prof}'x)\).</li>
+    <li>Identity is written \(x = y\) and \(x \neq y\).</li>
+  </ul>
+</div>
+
 <div class="item" id="eg-simple-model" data-kind="example" data-label="Model" data-title="A simple model" data-ref="Model">
 
     
@@ -308,13 +318,13 @@ g=\lbrace (x,a), (y,b)\rbrace
   <li>
     <p>State whether each atomic formula is true or false in <a class="xref" href="#eg-simple-model" data-refmode="full"></a>:</p>
 
-\[\begin{gather*}
- \con{student}\con{anna}\\
- \con{book}\con{anna}\\
- \con{linguist}\con{cara}\\
- \con{admire}\con{ben}\con{anna}\\
- \con{admire}\con{anna}\con{ben}\\
- \end{gather*}\]
+    <ol>
+      <li>\( \con{student}\con{anna} \)</li>
+      <li>\( \con{book}\con{anna} \)</li>
+      <li>\(\con{linguist}\con{cara}\)</li>
+      <li>\(\con{admire}\con{ben}\con{anna}\)</li>
+      <li>\(\con{admire}\con{anna}\con{ben}\)</li>
+    </ol>
   </li>
   <li>
     <p>Evaluate the following formulas in <a class="xref" href="#eg-simple-model" data-refmode="full"></a>.</p>
@@ -395,9 +405,114 @@ in first order logic:</p>
     
 
     
-      <a class="solution-badge" href="/solutions/ex-model-manipulation/" aria-label="Solution for ex-model-manipulation">
-        🗝️
-      </a>
+  </div>
+
+<div class="item" id="eg-model-prof" data-kind="example" data-label="Model" data-title="A simple model" data-ref="Model">
+
+    
+      <p>Domain \(D = \{a, b, c, p, q\}\) where \(a\) = Ayşe, \(b\) = Burak, \(c\) = Can, \(p\) = a novel, \(q\) = a dictionary. The individual constants \(a', b', c', p', q'\) denote \(a, b, c, p, q\) respectively.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Constant</th>
+      <th>Meaning</th>
+      <th>Extension in \(\mathcal{M}\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>\(\mathit{student}'\)</td>
+      <td>is a student</td>
+      <td>\(\{a, b\}\)</td>
+    </tr>
+    <tr>
+      <td>\(\mathit{prof}'\)</td>
+      <td>is a professor</td>
+      <td>\(\{c\}\)</td>
+    </tr>
+    <tr>
+      <td>\(\mathit{book}'\)</td>
+      <td>is a book</td>
+      <td>\(\{p, q\}\)</td>
+    </tr>
+    <tr>
+      <td>\(\mathit{read}'\)</td>
+      <td>reads</td>
+      <td>\(\{(a,p), (b,p), (b,q)\}\)</td>
+    </tr>
+    <tr>
+      <td>\(\mathit{like}'\)</td>
+      <td>likes</td>
+      <td>\(\{(a,c), (b,c), (c,a)\}\)</td>
+    </tr>
+    <tr>
+      <td>\(\mathit{write}'\)</td>
+      <td>wrote</td>
+      <td>\(\{(c,p)\}\)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For the binary constants, each pair is listed as (subject, object). So \((a,p) \in \mathit{read}'\) makes \(\mathit{read}'p'a'\) true. Extra constants for translation tasks: \(\mathit{dict}'\) (is a dictionary), \(\mathit{own}'\) (owns), \(\mathit{lazy}'\).</p>
+
+    
+
+
+    
+
+    
+
+    
+  </div>
+
+<div class="item" id="ex-eng2fol-prof" data-kind="exercise" data-label="Exercise" data-title="English to FOL" data-ref="Exercise">
+
+    
+      <p>Translate the following to FOL using the vocabulary of <a class="xref" href="#eg-model-prof" data-refmode="full"></a></p>
+
+<ol>
+  <li>Every student reads some book.</li>
+  <li>Some book is read by every student. How does it differ from item 1?</li>
+  <li>No student likes every professor.</li>
+  <li>Only students read dictionaries.</li>
+  <li>Exactly one student likes Can. (Use the constant \(c'\).)</li>
+  <li>At least two students read the same book.</li>
+  <li>Every student who owns a book reads it. (Donkey sentence: which quantifier does “a book” need, and why?)</li>
+  <li>The professor wrote a book. (Use Russell’s analysis of the definite description.)</li>
+  <li>“Every student likes a professor.” Give both readings and a situation where they differ.</li>
+  <li>All students except Ayşe read a book. (Use \(a'\).)</li>
+</ol>
+
+
+    
+
+
+    
+
+    
+
+    
+  </div>
+
+<div class="item" id="ex-fol2eng-prof" data-kind="exercise" data-label="Exercise" data-title="FOL to English" data-ref="Exercise">
+
+    
+      <p>Express the following in English, using <a class="xref" href="#eg-model-prof" data-refmode="full"></a></p>
+
+<ol>
+  <li>\(\exists x.\,\mathit{student}'x \land \forall y.\,\mathit{book}'y \to \mathit{read}'yx\);</li>
+  <li>\(\forall x.\,\mathit{prof}'x \to \lnot\exists y.\,\mathit{student}'y \land \mathit{like}'yx \land \lnot \mathit{like}'xy\);</li>
+  <li>\(\forall x.\,\forall y.\,\mathit{like}'yx \to \lnot \mathit{read}'yx\).</li>
+</ol>
+
+    
+
+
+    
+
+    
+
     
   </div>
 
@@ -428,6 +543,125 @@ in first order logic:</p>
       <li>Anna admires Ben.</li>
     </ul>
   </li>
+</ol>
+
+    
+
+
+    
+
+    
+
+    
+  </div>
+
+<div class="item" id="ex-truth-in-model-prof" data-kind="exercise" data-label="Exercise" data-title="Truth in a model" data-ref="Exercise">
+
+    
+      <p>Check the truth of the following in <a class="xref" href="#eg-model-prof" data-refmode="full"></a>.</p>
+
+<ol>
+  <li>\(\forall x.{student}’x \to \exists y.{book}’y \land {read}’yx\)</li>
+  <li>\(\exists y.{book}’y \land \forall x.{student}’x \to {read}’yx\)</li>
+  <li>\(\exists x.{student}’x \land \forall y.{book}’y \to {read}’yx\)</li>
+  <li>\(\forall y.{book}’y \to \exists x.{student}’x \land {read}’yx\)</li>
+  <li>\(\exists x.\exists y.{like}’yx \land {like}’xy\)</li>
+  <li>\(\forall x.{student}’x \to \exists y.{prof}’y \land {like}’yx \land \lnot {like}’xy\)</li>
+  <li>\(\exists x.\forall y.{like}’yx\)</li>
+  <li>\(\forall x.\exists y.{like}’yx\)</li>
+  <li>\(\forall x.{read}’p’x \to {student}’x\)</li>
+  <li>For the open formula \(\varphi(x) = \exists y.{book}'y \land {read}'yx\), list all assignments of \(x\) that satisfy it.</li>
+</ol>
+
+    
+
+
+    
+
+    
+
+    
+  </div>
+
+<div class="item" id="ex-countermodels" data-kind="exercise" data-label="Exercise" data-title="Countermodels and entailment" data-ref="Exercise">
+
+    
+      <p>A formula \(\phi\) entails a formula \(\psi\), denoted by \(\phi\models\psi\), if and only if every model that satisfies \(\phi\) also satisfies \(\psi\). Otherwise, \(\phi\) does not entail \(\psi\), denoted by \(\phi\not\models\psi\).</p>
+
+<ol>
+  <li>Give a model falsifying \(\forall x.{student}'x \to \exists y.{book}'y \land {read}'yx\).</li>
+  <li>Show that \(\forall x.\exists y.{read}'yx \not\models \exists y.\forall x.{read}'yx\) by giving a countermodel. Describe it in plain English too.</li>
+  <li>Show that \((\exists x.{student}'x) \land (\exists x.{prof}'x) \not\models \exists x.{student}'x \land {prof}'x\).</li>
+  <li>Give a finite model of \((\forall x.\exists y.{like}'yx) \land \lnot\exists x.{like}'xx\). What is the smallest possible domain size?</li>
+  <li>Does \(\forall x.{student}'x \to {read}'xx \models \exists x.{read}'xx\)? Explain.</li>
+  <li>Does \(\exists x.\forall y.{read}'yx \models \forall y.\exists x.{read}'yx\)? Prove or refute.</li>
+  <li>Give a model where “Every student reads a book” is true but “Every book is read by a student” is false.</li>
+  <li>Write a sentence (with \(=\)) true exactly in models with exactly two elements, and give one model.</li>
+  <li>State which formulae entail which among the following,
+    <ol>
+      <li>\( \forall x.student’x \to walk’x \land talk’x \)</li>
+      <li>\( \forall x.student’x \to walk’x \lor talk’x \)</li>
+      <li>\( (\forall x.student’x \to walk’x) \land (\forall x.student’x \to talk’x) \)</li>
+      <li>\( (\forall x.student’x \to walk’x) \lor (\forall x.student’x \to talk’x) \)</li>
+      <li>\( \exists x.student’x \land walk’x \land talk’x \)</li>
+      <li>\( \exists x.student’x \land (walk’x \lor talk’x) \)</li>
+      <li>\( (\exists x.student’x \land walk’x) \land (\exists x.student’x \land talk’x) \)</li>
+      <li>\( (\exists x.student’x \land walk’x) \lor (\exists x.student’x \land talk’x) \)</li>
+    </ol>
+  </li>
+</ol>
+
+    
+
+
+    
+
+    
+
+    
+  </div>
+
+<div class="item" id="ex-model-manipulation-prof" data-kind="exercise" data-label="Exercise" data-title="Model manipulation" data-ref="Exercise">
+
+    
+      <p>Use <a class="xref" href="#eg-model-prof" data-refmode="full"></a>.</p>
+
+<ol>
+  <li>Formula
+\(\forall x.{student}'x \to \exists y.\mathit{prof}'y \land \mathit{like}'yx \land \lnot \mathit{like}'xy\)
+is false. Change only \({like}'\) to make it true.</li>
+  <li>Formula \(\exists x.\,\mathit{student}'x \land \forall y.\,\mathit{book}'y \to \mathit{read}'yx\) is true. Remove one pair from \({read}'\) to make it false. Which single removals do not work, and why?</li>
+  <li>Change only \({write}'\) so that <em>Every book was written by a professor</em> becomes true.</li>
+  <li>Change only the extension of \({prof}'\) so that \(\forall x.\mathit{student}'x \to \exists y.\mathit{prof}'y \land \mathit{like}'yx\) becomes false.</li>
+  <li>Can you falsify formula \(\exists x.\,\exists y.\,\mathit{like}'yx \land \mathit{like}'xy\) by changing only \({student}'\)? Why or why not?</li>
+  <li>Add a new element \(e\) that belongs to no predicate. Which of these change truth value: (i) \(\forall x.{student}'x \to \exists y.\mathit{book}'y \land \mathit{read}'yx\), (ii) \(\forall x.\mathit{book}'x \lor \mathit{student}'x \lor \mathit{prof}'x\)?</li>
+  <li>Make formula \(\exists x.\,\forall y.\,\mathit{like}'yx\) true by adding as few pairs as possible.</li>
+</ol>
+
+    
+
+
+    
+
+    
+
+    
+      <a class="solution-badge" href="/solutions/ex-model-manipulation-prof/" aria-label="Solution for ex-model-manipulation-prof">
+        🗝️
+      </a>
+    
+  </div>
+
+<div class="item" id="ex-rock-paper-scissors" data-kind="exercise" data-label="Exercise" data-title="Rock, paper, scissors" data-ref="Exercise">
+
+    
+      <p>Let \(A = \{R,P,S\}\), representing <em>rock</em>, <em>paper</em>, <em>stone</em>, respectively.
+Juxtaposition of two elements of \(A\) is the function \(f\) for “fight” with type \(A\times A\mapsto A\) working according to the universal rules of the game, with one exception: when there is a tie the fight is not repeated, but one of the elements wins, e.g. \(xx\) is evaluated to \(x\). Given that fights associate to left, state the winner of the following:</p>
+
+<ol>
+  <li>\( RR(RP)R \)</li>
+  <li>\( RSPPSR \)</li>
+  <li>\( PS(PSR)(P(SR)) \)</li>
 </ol>
 
     
@@ -519,7 +753,7 @@ in first order logic:</p>
 
         
 
-  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2026-11-23T22:07:36+03:00">2026-11-23</time></p>
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2026-11-28T22:48:40+03:00">2026-11-28</time></p>
 
       </footer>
 
@@ -528,7 +762,7 @@ in first order logic:</p>
       
   <nav class="pagination">
     
-      <a href="/exercises/firststeps/" class="pagination--pager" title="First steps">Previous</a>
+      <a href="/exercises/fol-semantics-3/" class="pagination--pager" title="Quiz Bank: First-Order Logic and Model Theory in Natural Language (Montagovian notation)">Previous</a>
     
     
       <a href="/exercises/higher-order-functions/" class="pagination--pager" title="Higher-order functions">Next</a>
