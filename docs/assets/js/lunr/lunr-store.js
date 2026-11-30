@@ -215,6 +215,12 @@ var store = [{
         "url": "/exams/2026-11-24-543-quiz/",
         "teaser": null
       },{
+        "title": "501 Quiz",
+        "excerpt":" ","categories": [],
+        "tags": [],
+        "url": "/exams/2026-11-30-501-quiz/",
+        "teaser": null
+      },{
         "title": "Basic probability",
         "excerpt":"Define flip(p) that returns True with probability p and False with probability (1-p). The only built-in you can use is random.random: &gt;&gt;&gt; import random &gt;&gt;&gt; random.random() # returns a number in [0,1) 0.4013560344771465 which returns a uniformly distributed number in the interval [0,1). You cannot specify any parameters to random.random()....","categories": [],
         "tags": ["probability"],
@@ -887,6 +893,12 @@ var store = [{
         "url": "/items/ex-maptree/",
         "teaser": null
       },{
+        "title": "Mapping",
+        "excerpt":"Define a function mymap(func, seq) that applies the function func to each element of the sequence seq and returns a new list containing the results. def mymap(func, seq): \"\"\"Map func over seq. &gt;&gt;&gt; mymap(lambda x: x * 2, [1, 2, 3]) [2, 4, 6] &gt;&gt;&gt; mymap(str, [1, 2, 3]) ['1',...","categories": [],
+        "tags": [],
+        "url": "/items/ex-map/",
+        "teaser": null
+      },{
         "title": "Deep Max",
         "excerpt":"Define a recursive procedure that finds the maximum integer in a possibly nested list of integers.  ","categories": [],
         "tags": [],
@@ -977,6 +989,24 @@ var store = [{
         "url": "/items/ex-procseq/",
         "teaser": null
       },{
+        "title": "Reversing",
+        "excerpt":"Define a function myreverse that reverses a given sequence. Write 3 versions: using while,for, and  proc from funcutils.  ","categories": [],
+        "tags": [],
+        "url": "/items/ex-reverse/",
+        "teaser": null
+      },{
+        "title": "Taking",
+        "excerpt":"Define a function takewhile(alive, seq) that takes elements from the front of the sequence seq as long as the predicate function alive returns True. The function should return a new list containing the taken elements. Also define the dropwhile(alive, seq) variant that drops elements from the front of the sequence...","categories": [],
+        "tags": [],
+        "url": "/items/ex-takewhile/",
+        "teaser": null
+      },{
+        "title": "Remove",
+        "excerpt":"Define three functions that remove the first, all, and last occurrence of a given element from a sequence. You are allowed to use only proc, no length, no indexing, no reversing.  ","categories": [],
+        "tags": [],
+        "url": "/items/ex-remove-last/",
+        "teaser": null
+      },{
         "title": "",
         "excerpt":"         ","categories": [],
         "tags": [],
@@ -1065,6 +1095,18 @@ var store = [{
         "excerpt":"Given a sample space \\(\\Omega\\), with events \\(A_1,...,A_n \\subseteq \\Omega\\) forming a partition of \\(\\Omega\\), with \\(P(A_i) &gt; 0\\) for all \\(i\\leq n\\), and an event \\(B \\subseteq \\Omega\\), such that \\(P(B) &gt; 0\\): \\[\\begin{align*} P(A_i\\given B) &amp;= \\frac{P(A_i)P(B\\given A_i)}{P(B)} \\\\ &amp; = \\frac{P(A_i)P(B\\given A_i)}{P(A_1)P(B\\given A_1) + \\cdots + P(A_n)P(B\\given...","categories": [],
         "tags": [],
         "url": "/items/th-bayes/",
+        "teaser": null
+      },{
+        "title": "The division algorithm (alternative form)",
+        "excerpt":"Given integers \\(a,b\\in \\mathbb{Z}\\) with \\(b\\not =0\\), there exists a unique integer \\(q\\) such that \\(qb\\) is the largest integer \\(\\leq a\\). # Terminology: \\(a\\) is the dividend, \\(b\\) is the divisor, \\(q\\) is the quotient and \\(r=a - qb\\) is the remainder.  ","categories": [],
+        "tags": [],
+        "url": "/items/th-division-algorithm-alt/",
+        "teaser": null
+      },{
+        "title": "The division algorithm",
+        "excerpt":"Given integers \\(a,b\\in \\mathbb{Z}\\) with \\(b\\not =0\\), there are unique integers \\(q\\) and \\(r\\) such that \\(a = bq + r\\) and \\(0 \\leq r &lt; \\mid\\! b\\!\\mid\\). Terminology: \\(a\\) is the dividend, \\(b\\) is the divisor, \\(q\\) is the quotient and \\(r\\) is the remainder. Other notations for quotient...","categories": [],
+        "tags": [],
+        "url": "/items/th-division-algorithm/",
         "teaser": null
       },{
         "title": "The law of cosines",
@@ -1556,6 +1598,9 @@ var store = [{
     "title": "Solution: Map tree",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-maptree/"
   },{
+    "title": "Solution: Mapping",
+    "excerpt":"With `proc`: ```python def mymap(func, seq): return proc(([],seq), lambda s: s[1], lambda s: (s[0]+func(s[1][0]))) ``` ```python mymap(lambda x:x,[1,2,3]) ``` ---------------------------------------------------------------------------NameError Traceback (most recent call last)Cell In[4], line 1 ----> 1 mymap(lambda x:x,[1,2,3])Cell In[3], line 2, in mymap(func, seq) 1 def mymap(func, seq): ----> 2 return proc(([],seq), lambda s: s[1], lambda...","url": "https://umutozge.github.io/solutions/ex-map/"
+  },{
     "title": "Solution: Deep Max",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-max/"
   },{
@@ -1601,6 +1646,15 @@ var store = [{
     "title": "Solution: Proc seq",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-procseq/"
   },{
+    "title": "Solution: Reversing",
+    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-reverse/"
+  },{
+    "title": "Solution: Taking",
+    "excerpt":"```python from coursepy.funcy.utils import proc, first, rest from coursepy.typing import Pred, Fn, Sequence ``` ```python def takewhile[T](alive: Pred[T], seq: Sequence[T], invert: bool = False, debug: bool = False) -> Sequence[T]: \"\"\"Return items from seq while alive(item) is true.\"\"\" def shift(state: tuple[Sequence[T], Sequence[T]]) -> tuple[Sequence[T], Sequence[T]]: return (*state[0], state[1][0]), state[1][1:] def...","url": "https://umutozge.github.io/solutions/ex-takewhile/"
+  },{
+    "title": "Solution: Remove",
+    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-remove-last/"
+  },{
     "title": "Proof of Zero property of multiplication",
     "excerpt":"Proof not written yet.          Back to statement      ","url": "https://umutozge.github.io/proofs/th-mult-zero/"
   },{
@@ -1612,6 +1666,12 @@ var store = [{
   },{
     "title": "Solution: The law of cosines",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-law-of-cosines/"
+  },{
+    "title": "Proof of The division algorithm (alternative form)",
+    "excerpt":"Proof not written yet.          Back to statement      ","url": "https://umutozge.github.io/proofs/th-division-algorithm-alt/"
+  },{
+    "title": "Proof of The division algorithm",
+    "excerpt":"Proof not written yet.          Back to statement      ","url": "https://umutozge.github.io/proofs/th-division-algorithm/"
   },{
     "title": "Proof of The law of cosines",
     "excerpt":"Proof not written yet.          Back to statement      ","url": "https://umutozge.github.io/proofs/th-law-of-cosines/"

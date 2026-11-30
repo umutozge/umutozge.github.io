@@ -30,7 +30,7 @@
 
 
 
-  <meta property="article:published_time" content="2026-11-28T22:48:40+03:00">
+  <meta property="article:published_time" content="2026-12-01T00:18:17+03:00">
 
 
 
@@ -112,7 +112,7 @@
 
   </head>
 
-  <body class="layout--numbered narrow" dir="ltr">
+  <body class="layout--numbered wide" dir="ltr">
     <nav class="skip-links">
   <ul>
     <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
@@ -244,7 +244,7 @@
   <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
     <meta itemprop="headline" content="Sequence operations">
     <meta itemprop="description" content="Exercises on sequence manipulation.">
-    <meta itemprop="datePublished" content="2026-11-28T22:48:40+03:00">
+    <meta itemprop="datePublished" content="2026-12-01T00:18:17+03:00">
     
 
     <div class="page__inner-wrap">
@@ -335,22 +335,32 @@
     
   </div>
 
-<div class="item" id="ex-reverse" data-kind="exercise" data-label="Exercise" data-title="Reversing">
+<div class="item" id="ex-reverse" data-kind="exercise" data-label="Exercise" data-title="Reversing" data-ref="Exercise">
 
-  <p>Define a function <code class="language-plaintext highlighter-rouge">myreverse</code> that reverses a given list. Write 3 versions: using <code class="language-plaintext highlighter-rouge">while</code>,<code class="language-plaintext highlighter-rouge">for</code>, and  <code class="language-plaintext highlighter-rouge">proc</code> from <a href="/code/python/modules/funcutils/">funcutils</a>.</p>
+    
+      <p>Define a function <code class="language-plaintext highlighter-rouge">myreverse</code> that reverses a given sequence. Write 3 versions: using <code class="language-plaintext highlighter-rouge">while</code>,<code class="language-plaintext highlighter-rouge">for</code>, and  <code class="language-plaintext highlighter-rouge">proc</code> from <a href="/code/python/modules/funcutils/">funcutils</a>.</p>
 
-</div>
+    
 
-<div class="item" id="ex-takewhile" data-kind="exercise" data-label="Exercise" data-title="Taking">
 
-  <p>Define a function <code class="language-plaintext highlighter-rouge">takewhile(alive, seq)</code> that takes elements from the front of
+    
+
+    
+
+    
+  </div>
+
+<div class="item" id="ex-takewhile" data-kind="exercise" data-label="Exercise" data-title="Taking" data-ref="Exercise">
+
+    
+      <p>Define a function <code class="language-plaintext highlighter-rouge">takewhile(alive, seq)</code> that takes elements from the front of
 the sequence <code class="language-plaintext highlighter-rouge">seq</code> as long as the predicate function <code class="language-plaintext highlighter-rouge">alive</code> returns <code class="language-plaintext highlighter-rouge">True</code>. The
 function should return a new list containing the taken elements.</p>
 
-  <p>Also define the <code class="language-plaintext highlighter-rouge">dropwhile(alive, seq)</code> variant that drops elements from the front of the
+<p>Also define the <code class="language-plaintext highlighter-rouge">dropwhile(alive, seq)</code> variant that drops elements from the front of the
 sequence as long as <code class="language-plaintext highlighter-rouge">alive</code> returns <code class="language-plaintext highlighter-rouge">True</code>, returning the
 remaining elements as a new list.</p>
-  <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">takewhile</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span> <span class="n">seq</span><span class="p">):</span>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">takewhile</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span> <span class="n">seq</span><span class="p">):</span>
         <span class="sh">"""</span><span class="s">Take elements from seq while alive returns True.
 </span><span class="gp">
         &gt;&gt;&gt;</span> <span class="nf">takewhile</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
@@ -362,37 +372,38 @@ remaining elements as a new list.</p>
         <span class="o">&gt;&gt;&gt;</span> <span class="nf">takewhile</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="bp">True</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
         <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
         <span class="sh">"""</span>
+</code></pre></div></div>
+
+<details>
+  <summary>Library</summary>
+
+  <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">itertools</span><span class="p">.</span><span class="n">takewhile</span>
 </code></pre></div>  </div>
 
-  <details>
-    <summary>Solutions</summary>
+</details>
 
-    <p>With <code class="language-plaintext highlighter-rouge">proc</code>:</p>
 
-    <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">takewhile</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span> <span class="n">seq</span><span class="p">):</span>
-    <span class="k">return</span> <span class="nf">proc</span><span class="p">(([],</span><span class="n">seq</span><span class="p">),</span>
-                <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">and</span> <span class="nf">alive</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]),</span>
-                <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]],</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">:]))[</span><span class="mi">0</span><span class="p">]</span>
-</code></pre></div>    </div>
+    
 
-  </details>
 
-  <details>
-    <summary>Library</summary>
+    
 
-    <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">itertools</span><span class="p">.</span><span class="n">takewhile</span>
-</code></pre></div>    </div>
+    
 
-  </details>
+    
+      <a class="solution-badge" href="/solutions/ex-takewhile/" aria-label="Solution for ex-takewhile">
+        🗝️
+      </a>
+    
+  </div>
 
-</div>
+<div class="item" id="ex-map" data-kind="exercise" data-label="Exercise" data-title="Mapping" data-ref="Exercise">
 
-<div class="item" id="ex-map" data-kind="exercise" data-label="Exercise" data-title="Mapping">
-
-  <p>Define a function <code class="language-plaintext highlighter-rouge">mymap(func, seq)</code> that applies the function <code class="language-plaintext highlighter-rouge">func</code> to each
+    
+      <p>Define a function <code class="language-plaintext highlighter-rouge">mymap(func, seq)</code> that applies the function <code class="language-plaintext highlighter-rouge">func</code> to each
 element of the sequence <code class="language-plaintext highlighter-rouge">seq</code> and returns a new list containing the results.</p>
 
-  <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">mymap</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">seq</span><span class="p">):</span>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">mymap</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">seq</span><span class="p">):</span>
     <span class="sh">"""</span><span class="s">Map func over seq.
 </span><span class="gp">
     &gt;&gt;&gt;</span> <span class="nf">mymap</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
@@ -400,19 +411,32 @@ element of the sequence <code class="language-plaintext highlighter-rouge">seq</
     <span class="o">&gt;&gt;&gt;</span> <span class="nf">mymap</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
     <span class="p">[</span><span class="sh">'</span><span class="s">1</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">2</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">3</span><span class="sh">'</span><span class="p">]</span>
     <span class="sh">"""</span>
-</code></pre></div>  </div>
+</code></pre></div></div>
 
-  <details>
-    <summary>Criteria</summary>
+<details>
+  <summary>Criteria</summary>
 
-    <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+  <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
 <span class="n">squared</span> <span class="o">=</span> <span class="nf">list</span><span class="p">(</span><span class="nf">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">numbers</span><span class="p">))</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">squared</span><span class="p">)</span>  <span class="c1"># Output: [1, 4, 9, 16, 25]
-</span></code></pre></div>    </div>
+</span></code></pre></div>  </div>
 
-  </details>
+</details>
 
-</div>
+
+    
+
+
+    
+
+    
+
+    
+      <a class="solution-badge" href="/solutions/ex-map/" aria-label="Solution for ex-map">
+        🗝️
+      </a>
+    
+  </div>
 
 <div class="item" id="ex-filter" data-kind="exercise" data-label="Exercise" data-title="Filtering">
 
@@ -616,14 +640,13 @@ occurrence.</p>
     <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
     <span class="sh">"""</span>
 </code></pre></div>  </div>
-</div>
 
-<details>
-  <summary> Solutions </summary>
+  <details>
+    <summary> Solutions </summary>
 
-  <p>A non-mutating solution with <code class="language-plaintext highlighter-rouge">reduce</code> would look like:</p>
+    <p>A non-mutating solution with <code class="language-plaintext highlighter-rouge">reduce</code> would look like:</p>
 
-  <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">functools</span> <span class="kn">import</span> <span class="nb">reduce</span>
+    <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">functools</span> <span class="kn">import</span> <span class="nb">reduce</span>
 
 <span class="k">def</span> <span class="nf">update_count</span><span class="p">(</span><span class="n">fdict</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
     <span class="sh">"""</span><span class="s">Update the frequency dictionary with the given item.</span><span class="sh">"""</span>
@@ -632,15 +655,15 @@ occurrence.</p>
 <span class="k">def</span> <span class="nf">compute_frequencies</span><span class="p">(</span><span class="n">token_list</span><span class="p">):</span>
     <span class="sh">"""</span><span class="s">Compute frequency distribution of tokens in the list.</span><span class="sh">"""</span>
     <span class="k">return</span> <span class="nf">reduce</span><span class="p">(</span><span class="n">update_count</span><span class="p">,</span> <span class="n">token_list</span><span class="p">,</span> <span class="p">{})</span>
-</code></pre></div>  </div>
+</code></pre></div>    </div>
 
-  <p>The problem with this solution is that as the <code class="language-plaintext highlighter-rouge">update_count</code> function updates
+    <p>The problem with this solution is that as the <code class="language-plaintext highlighter-rouge">update_count</code> function updates
 the dictionary by creating a new dictionary each time, it is not very efficient.</p>
 
-  <p>One remedy for this efficiency problem is to mutate the frequency dictionary in
+    <p>One remedy for this efficiency problem is to mutate the frequency dictionary in
 place:</p>
 
-  <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">update_count</span><span class="p">(</span><span class="n">fdict</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+    <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">update_count</span><span class="p">(</span><span class="n">fdict</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
     <span class="sh">"""</span><span class="s">Update the frequency dictionary with the given item.</span><span class="sh">"""</span>
     <span class="n">fdict</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="n">fdict</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
     <span class="k">return</span> <span class="n">fdict</span>
@@ -648,13 +671,13 @@ place:</p>
 <span class="k">def</span> <span class="nf">compute_frequencies</span><span class="p">(</span><span class="n">token_list</span><span class="p">):</span>
     <span class="sh">"""</span><span class="s">Compute frequency distribution of tokens in the list.</span><span class="sh">"""</span>
     <span class="k">return</span> <span class="nf">reduce</span><span class="p">(</span><span class="n">update_count</span><span class="p">,</span> <span class="n">token_list</span><span class="p">,</span> <span class="p">{})</span>
-</code></pre></div>  </div>
+</code></pre></div>    </div>
 
-  <p>If we want to avoid the assignment statement in <code class="language-plaintext highlighter-rouge">update_count</code>, we need to
+    <p>If we want to avoid the assignment statement in <code class="language-plaintext highlighter-rouge">update_count</code>, we need to
 switch to a third-party library for persistent data structures that make
 functional updates efficient. Here is a solution with <code class="language-plaintext highlighter-rouge">immutables.Map</code>:</p>
 
-  <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">immutables</span> <span class="kn">import</span> <span class="n">Map</span>
+    <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">immutables</span> <span class="kn">import</span> <span class="n">Map</span>
 <span class="k">def</span> <span class="nf">update_count</span><span class="p">(</span><span class="n">fdict</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
     <span class="sh">"""</span><span class="s">Update the frequency dictionary with the given item.</span><span class="sh">"""</span>
     <span class="k">return</span> <span class="n">fdict</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">fdict</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
@@ -662,20 +685,42 @@ functional updates efficient. Here is a solution with <code class="language-plai
 <span class="k">def</span> <span class="nf">compute_frequencies</span><span class="p">(</span><span class="n">token_list</span><span class="p">):</span>
     <span class="sh">"""</span><span class="s">Compute frequency distribution of tokens in the list.</span><span class="sh">"""</span>
     <span class="k">return</span> <span class="nf">reduce</span><span class="p">(</span><span class="n">update_count</span><span class="p">,</span> <span class="n">token_list</span><span class="p">,</span> <span class="nc">Map</span><span class="p">())</span>
-</code></pre></div>  </div>
+</code></pre></div>    </div>
 
-</details>
+  </details>
 
-<details>
-  <summary> Library </summary>
+  <details>
+    <summary> Library </summary>
 
-  <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">collections</span> <span class="kn">import</span> <span class="n">Counter</span>
+    <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">collections</span> <span class="kn">import</span> <span class="n">Counter</span>
 
 <span class="k">def</span> <span class="nf">freqcount</span><span class="p">(</span><span class="n">seq</span><span class="p">):</span>
     <span class="sh">"""</span><span class="s">Count frequencies of items in seq.
     return dict(Counter(seq))
-</span></code></pre></div>  </div>
-</details>
+</span></code></pre></div>    </div>
+  </details>
+
+</div>
+
+<div class="item" id="ex-remove-last" data-kind="exercise" data-label="Exercise" data-title="Remove" data-ref="Exercise">
+
+    
+      <p>Define three functions that remove the first, all, and last occurrence of a given element from a sequence. You are allowed to use only <code class="language-plaintext highlighter-rouge">proc</code>, no length, no indexing, no reversing.</p>
+
+    
+
+
+    
+
+    
+
+    
+      <a class="solution-badge" href="/solutions/ex-remove-last/" aria-label="Solution for ex-remove-last">
+        🗝️
+      </a>
+    
+  </div>
+
 
 
 <script>
@@ -762,7 +807,7 @@ functional updates efficient. Here is a solution with <code class="language-plai
 
         
 
-  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2026-11-28T22:48:40+03:00">2026-11-28</time></p>
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2026-12-01T00:18:17+03:00">2026-12-01</time></p>
 
       </footer>
 

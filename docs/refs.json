@@ -1,4 +1,16 @@
 {
+  "th-division-algorithm": {
+    "page": "/posts/course/intro-number-theory/",
+    "number": 1,
+    "label": "Theorem",
+    "title": "The division algorithm"
+  },
+  "th-division-algorithm-alt": {
+    "page": "/posts/course/intro-number-theory/",
+    "number": 2,
+    "label": "Theorem",
+    "title": "The division algorithm (alternative form)"
+  },
   "df-dot-product": {
     "page": "/posts/course/vectors/",
     "number": 1,
@@ -604,6 +616,12 @@
     "number": 11,
     "label": "Exercise",
     "title": "Frequency counts"
+  },
+  "ex-remove-last": {
+    "page": "/exercises/sequence-operations/",
+    "number": 12,
+    "label": "Exercise",
+    "title": "Remove"
   },
   "def-powerset": {
     "page": "/exercises/sets/",

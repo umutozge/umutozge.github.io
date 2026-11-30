@@ -231,7 +231,49 @@
 <p>We do not start from the absolute beginning. We take for granted integers and arithmetic operations. We start by some terminology.
 The set of integers, denoted by \(\mathbb{Z}\), is the set of whole numbers including negative numbers, zero, and positive numbers. When we say <strong>positive integers</strong> – aka <strong>natural numbers</strong> – we exclude zero and, obviously, negative integers. The set of positive integers is denoted by \(\mathbb{Z}^+\). If you want to include zero but leave out negative integers, the term is <strong>non-negative integers</strong>. The set of non-negative integers is denoted by \(\mathbb{Z}_{\geq 0}\), and so on with other subscripts. When we say number we will mean integer unless stated otherwise.</p>
 
-<p>The two foundational concepts of number theory are <strong>divisibility</strong> and  <strong>parity</strong> (i.e. even v. odd). The former is more primitive, in the sense that once we define divisibility, we can use this definition to define parity. Here we go:</p>
+<p>The two foundational concepts of number theory are <strong>divisibility</strong> and  <strong>parity</strong> (i.e. even v. odd). The former is more primitive, in the sense that once we define divisibility, we can use this definition to define parity. Here is the Division Algorithm, which is actually not an algorithm but a theorem:</p>
+
+<div class="item" id="th-division-algorithm" data-kind="theorem" data-label="Theorem" data-title="The division algorithm" data-ref="Theorem">
+
+    
+      <p>Given integers \(a,b\in \mathbb{Z}\) with \(b\not =0\), there are unique integers \(q\) and \(r\) such that \(a = bq + r\) and \(0 \leq r &lt; \mid\! b\!\mid\).</p>
+
+<p>Terminology: \(a\) is the <strong>dividend</strong>, \(b\) is the <strong>divisor</strong>, \(q\) is the <strong>quotient</strong> and \(r\) is the <strong>remainder</strong>. Other notations for quotient and remainder are \(q = a\; \mathrm{div}\;  b\) and \(r = a \bmod b\).</p>
+
+    
+
+
+    
+
+    
+
+    
+  </div>
+
+<p class="notice--warning"><strong>Check:</strong> What is the quotient and remainder when -11 is divided by 3?</p>
+
+<p>If you answered the above as ‘quotient is -3 and remainder is -2’, on the grounds that \(-11=-3\times3 -2\), or simply that you can fit only 3 whole -3’s into -11, then you have missed what <a class="xref" href="#th-division-algorithm" data-refmode="full"></a> actually says.</p>
+
+<p>Perhaps it would be more helpful to express the division algorithm in a different way. Here is an alternative:</p>
+
+<div class="item" id="th-division-algorithm-alt" data-kind="theorem" data-label="Theorem" data-title="The division algorithm (alternative form)" data-ref="Theorem">
+
+    
+      <p>Given integers \(a,b\in \mathbb{Z}\) with \(b\not =0\), there exists a unique integer \(q\) such that \(qb\) is the largest integer \(\leq a\).
+#
+Terminology: \(a\) is the <strong>dividend</strong>, \(b\) is the <strong>divisor</strong>, \(q\) is the <strong>quotient</strong> and \(r=a - qb\) is the <strong>remainder</strong>.</p>
+
+    
+
+
+    
+
+    
+
+    
+  </div>
+
+<p>With this form, one does not need to put any condition on the remainder. If the theorem is correct, \(qb\) can at most be equal to \(a\), therefore \(r = a - qb \geq 0\). Again if the theorem is correct, \(a - qb &lt; \mid\! b\!\mid\), because if \(a - qb \geq \mid\!b\!\mid\), then \(q+1\) would be a larger integer than \(q\) such that \((q+1)b\leq a\), which contradicts the assumption that \(q\) was the largest such integer.</p>
 
 <blockquote class="mathbox definition" id="def:div">
   <p><strong>Definition 1</strong> (divisibility) <br /><br />
@@ -241,25 +283,7 @@ If \(a\) does not divide \(b\), we write \(a \nmid b\).</p>
 
 <p class="notice--warning"><strong>Check</strong> Express divisibility in first-order logic.</p>
 
-<p>Here is the Division Algorithm, which is actually not an algorithm but a theorem:</p>
-
-<blockquote class="mathbox theorem" id="thm:division-algorithm">
-  <p><strong>Theorem</strong> (Division Algorithm) <br /><br />
-Given any integers \(a\) and \(b\) with \(b&gt;0\), there are unique integers \(q\) and \(r\) such that \(a = bq + r\) and \(0 \leq r &lt; b\).</p>
-</blockquote>
-
-<p>Some more terminology:</p>
-
-<blockquote class="mathbox definition" id="def:quotient-remainder">
-  <p><strong>Definition</strong> (quotient and remainder) <br /><br />
-In the equality of the Division Algorithm, \(a\) is the <strong>dividend</strong>, \(b\) is the <strong>divisor</strong>, \(q\) is the <strong>quotient</strong> and \(r\) is the <strong>remainder</strong>. Other notations for quotient and remainder are \(q = a\; \mathrm{div}\;  b\) and \(r = a \bmod b\).</p>
-</blockquote>
-
 <p>The quotient of dividing \(a\) by \(b\) can be expressed by the floor function which given a number (not necessarily integer) returns the largest integer not greater than that number. For example, \(\lfloor 3.7 \rfloor = 3\), \(\lfloor -2.3 \rfloor = -3\), and so on. Using the floor function, we can express the quotient as \(q = \lfloor \frac{a}{b} \rfloor\).</p>
-
-<p class="notice--warning"><strong>Check:</strong> What is the quotient and remainder when -11 is divided by 3?</p>
-
-<p>If you answered the above incorrectly as ‘quotient is -3 and remainder is -2’, on the grounds that \(-11=-3\times3 -2\), you have to re-read <a href="#thm:division-algorithm">Theorem (Division Algorithm)</a>.</p>
 
 <p class="notice--success"><strong>Programming note:</strong> In Python, the floor division operator <code class="language-plaintext highlighter-rouge">//</code> computes the quotient, while the modulo operator <code class="language-plaintext highlighter-rouge">%</code> computes the remainder.</p>
 
