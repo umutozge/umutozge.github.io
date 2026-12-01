@@ -221,6 +221,12 @@ var store = [{
         "url": "/exams/2026-11-30-501-quiz/",
         "teaser": null
       },{
+        "title": "543 Quiz",
+        "excerpt":"               @@item       eg-model-prof@@          ","categories": [],
+        "tags": [],
+        "url": "/exams/2026-12-01-543-quiz/",
+        "teaser": null
+      },{
         "title": "Basic probability",
         "excerpt":"Define flip(p) that returns True with probability p and False with probability (1-p). The only built-in you can use is random.random: &gt;&gt;&gt; import random &gt;&gt;&gt; random.random() # returns a number in [0,1) 0.4013560344771465 which returns a uniformly distributed number in the interval [0,1). You cannot specify any parameters to random.random()....","categories": [],
         "tags": ["probability"],
@@ -576,7 +582,7 @@ var store = [{
         "teaser": null
       },{
         "title": "English to FOL",
-        "excerpt":"Translate the following to FOL using the vocabulary of Every student reads some book. Some book is read by every student. How does it differ from item 1? No student likes every professor. Only students read dictionaries. Exactly one student likes Can. (Use the constant \\(c'\\).) At least two students...","categories": [],
+        "excerpt":"Translate the following to FOL using the vocabulary of @@xref eg-model-prof@@ Every student reads some book. Some book is read by every student. How does it differ from item 1? No student likes every professor. Only students read dictionaries. Exactly one student likes Can. (Use the constant \\(c'\\).) At least...","categories": [],
         "tags": [],
         "url": "/items/ex-eng2fol-prof/",
         "teaser": null
@@ -594,7 +600,7 @@ var store = [{
         "teaser": null
       },{
         "title": "FOL to English",
-        "excerpt":"Express the following in English, using       \\(\\exists x.\\,\\mathit{student}'x \\land \\forall y.\\,\\mathit{book}'y \\to \\mathit{read}'yx\\);   \\(\\forall x.\\,\\mathit{prof}'x \\to \\lnot\\exists y.\\,\\mathit{student}'y \\land \\mathit{like}'yx \\land \\lnot \\mathit{like}'xy\\);   \\(\\forall x.\\,\\forall y.\\,\\mathit{like}'yx \\to \\lnot \\mathit{read}'yx\\).  ","categories": [],
+        "excerpt":"               Express the following in English, using @@xref       eg-model-prof@@              \\(\\exists x.\\,\\mathit{student}'x \\land \\forall y.\\,\\mathit{book}'y \\to \\mathit{read}'yx\\);   \\(\\forall x.\\,\\mathit{prof}'x \\to \\lnot\\exists y.\\,\\mathit{student}'y \\land \\mathit{like}'yx \\land \\lnot \\mathit{like}'xy\\);   \\(\\forall x.\\,\\forall y.\\,\\mathit{like}'yx \\to \\lnot \\mathit{read}'yx\\).   \\(\\forall x. prof’x \\to \\exists y. stu’y \\land \\neg like’xy \\)  ","categories": [],
         "tags": [],
         "url": "/items/ex-fol2eng-prof/",
         "teaser": null
@@ -1440,7 +1446,7 @@ var store = [{
     "excerpt":"@@svg|ex-ccg-derivation-1@@ @@svg|ex-ccg-derivation-2@@ @@svg|ex-ccg-derivation-3@@ @@svg|ex-ccg-derivation-4@@            Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-ccg-derivation/"
   },{
     "title": "Solution: English to FOL",
-    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-eng2fol-prof/"
+    "excerpt":"1. \\\\(\\forall x. stu'x\\to \\exists y. book'y \\land read'yx\\\\) 1. \\\\(\\exists x. book'x \\land \\forall y. stu'y \\to read'xy\\\\) 1. \\\\(\\neg\\exists x. stu'x \\land \\forall y. prof'y \\to like'yx  \\\\) 1. \\\\(\\forall x\\forall y. dict'x \\land read'xy \\to stu'y\\\\)           Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-eng2fol-prof/"
   },{
     "title": "Solution: Countermodels and entailment",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-countermodels/"
@@ -1449,7 +1455,7 @@ var store = [{
     "excerpt":"1. You have two predicates $p$ and $q$. Express the following situations in first order logic: 1. there is no $$p$$ that is not also $$q$$. @@math_item|content=$$\\forall x.px\\cond qx$$@@ 1. there is exactly one $$p$$. @@math_item|content=$$\\exists x.px\\land \\forall y. py \\cond y = x$$@@ 1. there are exactly two $p$s....","url": "https://umutozge.github.io/solutions/ex-fol-basics/"
   },{
     "title": "Solution: FOL to English",
-    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-fol2eng-prof/"
+    "excerpt":"1. _There is at least one student who read every book._ 1. _No professor is disliked by a student s/he likes._ 1. _Nothing reads what it likes._           Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-fol2eng-prof/"
   },{
     "title": "Solution: Basics",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-lambda-basics/"
