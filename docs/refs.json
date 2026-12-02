@@ -611,17 +611,23 @@
     "label": "Exercise",
     "title": "Shuffling"
   },
-  "ex-freqcount": {
+  "ex-freq-count": {
     "page": "/exercises/sequence-operations/",
     "number": 11,
     "label": "Exercise",
-    "title": "Frequency counts"
+    "title": "Frequency count"
   },
   "ex-remove-last": {
     "page": "/exercises/sequence-operations/",
     "number": 12,
     "label": "Exercise",
     "title": "Remove"
+  },
+  "ex-drop": {
+    "page": "/exercises/sequence-operations/",
+    "number": 13,
+    "label": "Exercise",
+    "title": "Dropping"
   },
   "def-powerset": {
     "page": "/exercises/sets/",

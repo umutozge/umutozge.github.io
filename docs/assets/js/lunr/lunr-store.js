@@ -869,6 +869,24 @@ var store = [{
         "url": "/items/ex-deep-count/",
         "teaser": null
       },{
+        "title": "Dropping",
+        "excerpt":"Define a function drop(n, seq) that returns a new sequence with the first n elements of seq removed. If n &gt; len(seq), return an empty sequence. If n is negative, drop from the end. You must drop from the end in a single pass (i.e. no reversing, no length calculation)....","categories": [],
+        "tags": [],
+        "url": "/items/ex-drop/",
+        "teaser": null
+      },{
+        "title": "Enumerating",
+        "excerpt":"Define a function myenumerate(seq) that takes a sequence seq and returns a list of tuples, where each tuple contains an index and the corresponding element from the sequence. def myenumerate(seq): \"\"\"Enumerate seq into a list of (index, item) tuples. &gt;&gt;&gt; myenumerate(['a', 'b', 'c']) [(0, 'a'), (1, 'b'), (2, 'c')] &gt;&gt;&gt;...","categories": [],
+        "tags": [],
+        "url": "/items/ex-enumerate/",
+        "teaser": null
+      },{
+        "title": "Filtering",
+        "excerpt":"Define a function myfilter(test, seq) that removes items in seq that return False for test. def myfilter(test, seq): \"\"\"Filter seq by test. &gt;&gt;&gt; myfilter(lambda x: x % 2 == 0, [1, 2, 3, 4, 5, 6]) [2, 4, 6] \"\"\" Notes Solve it with while and also with proc_seq or...","categories": [],
+        "tags": [],
+        "url": "/items/ex-filter/",
+        "teaser": null
+      },{
         "title": "Flatten",
         "excerpt":"Map a possibly nested sequence to its flattened version, which comprises only the ground element. For example, the sequence   [1, [2, 3], 4, [5, [6, 7]]]   should be mapped to   [1, 2, 3, 4, 5, 6, 7]  ","categories": [],
         "tags": [],
@@ -885,6 +903,12 @@ var store = [{
         "excerpt":"Define a function that takes two numbers b (base) and e (exponent) and returns the value of raising b to the power e (e many bs multiplied). No built-in power functions or operators are allowed, use while.  ","categories": [],
         "tags": [],
         "url": "/items/ex-iter-power/",
+        "teaser": null
+      },{
+        "title": "Frequency count",
+        "excerpt":"Define a function freqcount(seq) that takes a sequence seq and returns a dictionary mapping each unique element in the sequence to its frequency of occurrence. def freqcount(seq): \"\"\"Count frequencies of items in seq. &gt;&gt;&gt; freqcount(['a', 'b', 'a', 'c', 'b', 'a']) {'a': 3, 'b': 2, 'c': 1} &gt;&gt;&gt; freqcount([1, 2, 2,...","categories": [],
+        "tags": [],
+        "url": "/items/ex-freq-count/",
         "teaser": null
       },{
         "title": "Length",
@@ -1011,6 +1035,24 @@ var store = [{
         "excerpt":"Define three functions that remove the first, all, and last occurrence of a given element from a sequence. You are allowed to use only proc, no length, no indexing, no reversing.  ","categories": [],
         "tags": [],
         "url": "/items/ex-remove-last/",
+        "teaser": null
+      },{
+        "title": "Reducing",
+        "excerpt":"Define a function myreduce(seq, func, initial) that reduces the elements of seq using the binary function func, starting with the value initial. def myreduce(func, seq, initial): \"\"\"Aggregate elements of seq using func starting with initial. &gt;&gt;&gt; myaggregate(lambda x, y: x + y, [1, 2, 3], 0) 6 &gt;&gt;&gt; myaggregate(lambda x,...","categories": [],
+        "tags": [],
+        "url": "/items/ex-reduce/",
+        "teaser": null
+      },{
+        "title": "Shuffling",
+        "excerpt":"Define a function shuffle(seq) that returns a randomly shuffled version of the input sequence seq without modifying the original sequence. Use the random module. import random def shuffle(seq): \"\"\"Return a randomly shuffled version of seq. &gt;&gt;&gt; shuffle([1, 2, 3]) [2, 1, 3] # example output; actual output will vary &gt;&gt;&gt;...","categories": [],
+        "tags": [],
+        "url": "/items/ex-shuffle/",
+        "teaser": null
+      },{
+        "title": "Zipping",
+        "excerpt":"Define a function myzip(seq1, seq2) that takes two sequences seq1 and seq2 and returns a list of tuples, where each tuple contains one element from seq1 and the corresponding element from seq2. The length of the returned list should be equal to the length of the shorter input sequence. def...","categories": [],
+        "tags": [],
+        "url": "/items/ex-zip/",
         "teaser": null
       },{
         "title": "",
@@ -1589,6 +1631,15 @@ var store = [{
     "title": "Solution: Deep count",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-deep-count/"
   },{
+    "title": "Solution: Dropping",
+    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-drop/"
+  },{
+    "title": "Solution: Enumerating",
+    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-enumerate/"
+  },{
+    "title": "Solution: Filtering",
+    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-filter/"
+  },{
     "title": "Solution: Flatten",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-flatten/"
   },{
@@ -1597,6 +1648,9 @@ var store = [{
   },{
     "title": "Solution: Power by while",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-iter-power/"
+  },{
+    "title": "Solution: Frequency count",
+    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-freq-count/"
   },{
     "title": "Solution: Length",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-length/"
@@ -1660,6 +1714,15 @@ var store = [{
   },{
     "title": "Solution: Remove",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-remove-last/"
+  },{
+    "title": "Solution: Reducing",
+    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-reduce/"
+  },{
+    "title": "Solution: Shuffling",
+    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-shuffle/"
+  },{
+    "title": "Solution: Zipping",
+    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-zip/"
   },{
     "title": "Proof of Zero property of multiplication",
     "excerpt":"Proof not written yet.          Back to statement      ","url": "https://umutozge.github.io/proofs/th-mult-zero/"
