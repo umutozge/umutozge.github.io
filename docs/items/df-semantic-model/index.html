@@ -11,7 +11,7 @@
     <meta charset="utf-8">
 
 <!-- begin _includes/seo.html --><title>Semantic model - Umut Özge</title>
-<meta name="description" content="A model \(M\) for a language \(L= \langle B, r\rangle\) is a triple \(\langle E,T,\mathrm{lex}\rangle\) where">
+<meta name="description" content="A model \(\mathcal{M}\) for a language \(L= (B, r, \mathrm{typ})\) is a triple \((D_e,D_t, I)\) where">
 
 
 
@@ -22,7 +22,7 @@
 <meta property="og:url" content="https://umutozge.github.io/items/df-semantic-model/">
 
 
-  <meta property="og:description" content="A model \(M\) for a language \(L= \langle B, r\rangle\) is a triple \(\langle E,T,\mathrm{lex}\rangle\) where">
+  <meta property="og:description" content="A model \(\mathcal{M}\) for a language \(L= (B, r, \mathrm{typ})\) is a triple \((D_e,D_t, I)\) where">
 
 
 
@@ -181,7 +181,7 @@
 
   <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
     <meta itemprop="headline" content="Semantic model">
-    <meta itemprop="description" content="A model \(M\) for a language \(L= \langle B, r\rangle\) is a triple \(\langle E,T,\mathrm{lex}\rangle\) where">
+    <meta itemprop="description" content="A model \(\mathcal{M}\) for a language \(L= (B, r, \mathrm{typ})\) is a triple \((D_e,D_t, I)\) where">
     <meta itemprop="datePublished" content="2026-11-15T00:00:00+03:00">
     
 
@@ -204,13 +204,15 @@
       <section class="page__content" itemprop="text">
         
         <div class="numbered">
-  <p>A model \(M\) for a language \(L= \langle B, r\rangle\) is a triple \(\langle E,T,\mathrm{lex}\rangle\) where</p>
+  <p>A model \(\mathcal{M}\) for a language \(L= (B, r, \mathrm{typ})\) is a triple \((D_e,D_t, I)\) where</p>
 
 <ol>
-  <li>\(E\) is a set of individuals,<sup id="fnref:ind"><a href="#fn:ind" class="footnote" rel="footnote" role="doc-noteref">1</a></sup></li>
-  <li>\(T=\lbrace 0,1\rbrace\),</li>
-  <li>\(\mathrm{lex}: B \mapsto O\) is a function from the basic signs of \(L\) to the set \(O\) of semantic objects constructed on \(E\).</li>
+  <li>\(D_e\) is the domain of individuals (type \(e\)),<sup id="fnref:ind"><a href="#fn:ind" class="footnote" rel="footnote" role="doc-noteref">1</a></sup></li>
+  <li>\(D_t\) is the domain of truth values (type \(t\)), usually \(\lbrace 0,1\rbrace\) or \(\lbrace \bot,\top\rbrace\),</li>
+  <li>\(I\) is a function (dictionary) that maps the set \(B\) of the basic signs of \(L\) to the set of semantic types \(T\) (<a class="xref" href="#df-sem-types" data-refmode="full"></a>), such that,</li>
 </ol>
+
+\[\forall b_{\in B}. I(b) \in \mathrm{dom}(\mathrm{typ}(b))\]
 
 <div class="footnotes" role="doc-endnotes">
   <ol>

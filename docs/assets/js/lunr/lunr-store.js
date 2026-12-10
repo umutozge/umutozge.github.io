@@ -77,6 +77,12 @@ var store = [{
         "url": "/code/python/snippets/tuples/",
         "teaser": null
       },{
+        "title": "Introduction",
+        "excerpt":"Your text, custom theorem blocks, and exercises go here. Define a function takewhile(alive, seq) that takes elements from the front of the sequence seq as long as the predicate function alive returns True. The function should return a new list containing the taken elements. Also define the dropwhile(alive, seq) variant...","categories": [],
+        "tags": [],
+        "url": "/csbook/01-intro/",
+        "teaser": null
+      },{
         "title": "COGS 502 Quiz",
         "excerpt":"[2pt] You roll a 6-sided dice once; only if the outcome is even, you roll it for a second time. What is the probability that you roll a 6 on the second roll? [2pts] A six-sided die is loaded in a way that each even face is twice as likely...","categories": [],
         "tags": [],
@@ -227,6 +233,18 @@ var store = [{
         "url": "/exams/2026-12-01-543-quiz/",
         "teaser": null
       },{
+        "title": "543 Quiz",
+        "excerpt":" ","categories": [],
+        "tags": [],
+        "url": "/exams/2026-12-08-543-quiz/",
+        "teaser": null
+      },{
+        "title": "501 Quiz",
+        "excerpt":" ","categories": [],
+        "tags": [],
+        "url": "/exams/2026-12-07-501-quiz/",
+        "teaser": null
+      },{
         "title": "Basic probability",
         "excerpt":"Define flip(p) that returns True with probability p and False with probability (1-p). The only built-in you can use is random.random: &gt;&gt;&gt; import random &gt;&gt;&gt; random.random() # returns a number in [0,1) 0.4013560344771465 which returns a uniformly distributed number in the interval [0,1). You cannot specify any parameters to random.random()....","categories": [],
         "tags": ["probability"],
@@ -255,18 +273,6 @@ var store = [{
         "excerpt":"Convert a given nonnegative integer representing seconds into minutes and seconds. Use % and // operators in your solution. 🗝️ Given an integer print whether its “Negative”, “Positive” or “Zero”. Use if, elif and else in your solution. 🗝️ Take two arguments. First is a float and the second is...","categories": [],
         "tags": ["programming"],
         "url": "/exercises/firststeps/",
-        "teaser": null
-      },{
-        "title": "Quiz Bank: First-Order Logic and Model Theory in Natural Language",
-        "excerpt":"Quiz bank: first-order logic and model theory in natural language Shared model \\(\\mathcal{M}\\) Part 1: Translation 1A. English to FOL 1B. FOL to English 1C. Spot the error Part 2: Truth in a model Part 3: Countermodels and entailment Part 4: Changing the model Answer key Part 1 Part 2...","categories": [],
-        "tags": [],
-        "url": "/exercises/fol-semantics-2/",
-        "teaser": null
-      },{
-        "title": "Quiz Bank: First-Order Logic and Model Theory in Natural Language (Montagovian notation)",
-        "excerpt":"Quiz bank: first-order logic and model theory in natural language Notation Shared model \\(\\mathcal{M}\\) Part 1: Translation 1A. English to FOL 1B. FOL to English 1C. Spot the error Part 2: Truth in a model Part 3: Countermodels and entailment Part 4: Changing the model Answer key Part 1 Part...","categories": [],
-        "tags": [],
-        "url": "/exercises/fol-semantics-3/",
         "teaser": null
       },{
         "title": "First-order logic (semantics)",
@@ -360,7 +366,7 @@ var store = [{
         "teaser": null
       },{
         "title": "Set exponents",
-        "excerpt":"Given two sets \\(X\\) and \\(Y\\), \\(X^Y\\) denotes the set of all functions defined from \\(Y\\) to \\(X\\).     The notation is motivated by the fact that given two sets \\(X\\) and \\(Y\\) with cardinalities \\(m\\) and \\(n\\), respectively. There exists \\(m^n\\) functions from \\(Y\\) to \\(X\\).  ","categories": [],
+        "excerpt":"Given two sets \\(A\\) and \\(B\\), \\(B^A\\) denotes the set of all possible functions from \\(A\\) to \\(B\\).1                    The notation is motivated by the fact that given two sets \\(X\\) and \\(Y\\) with cardinalities \\(m\\) and \\(n\\), respectively. There exists \\(n^m\\) functions from \\(X\\) to \\(Y\\). &#8617;           ","categories": [],
         "tags": [],
         "url": "/items/df-funcset/",
         "teaser": null
@@ -372,13 +378,13 @@ var store = [{
         "teaser": null
       },{
         "title": "Semantics of L",
-        "excerpt":"\\(\\interpp{\\alpha} = g(\\alpha)\\), if \\(\\alpha \\in V\\) \\(\\interpp{\\alpha} = I(\\alpha)\\), if \\(\\alpha \\in C \\cup K\\) \\( \\interpp{(\\alpha\\beta)} = \\interpp{\\alpha}(\\interpp{\\beta}) \\) \\(\\interpp{(\\forall \\alpha_{\\pi} \\beta)} = 1\\) iff for all \\(d \\in D_{\\pi}\\), \\(\\interp{\\beta}_{\\mathcal{M},\\fnex{g}{x}{d}} = 1\\) \\(\\interpp{(\\exists \\alpha_{\\pi} \\beta)} = 1\\) iff there is at least one \\(d \\in D_{\\pi}\\), \\(\\interp{\\beta}_{\\mathcal{M},\\fnex{g}{x}{d}}...","categories": [],
+        "excerpt":"\\(\\interpp{\\alpha} = g(\\alpha)\\), if \\(\\alpha \\in V\\) \\(\\interpp{\\alpha} = I(\\alpha)\\), if \\(\\alpha \\in C \\cup K\\) \\( \\interpp{(\\alpha\\beta)} = \\interpp{\\alpha}(\\interpp{\\beta}) \\) \\(\\interpp{(\\forall \\alpha_{\\pi} \\beta)} = 1\\) iff for all \\(d \\in D_{\\pi}\\), \\(\\interp{\\beta}_{\\mathcal{M},\\fnex{g}{\\alpha}{d}} = 1\\) \\(\\interpp{(\\exists \\alpha_{\\pi} \\beta)} = 1\\) iff there is at least one \\(d \\in D_{\\pi}\\), \\(\\interp{\\beta}_{\\mathcal{M},\\fnex{g}{\\alpha}{d}}...","categories": [],
         "tags": [],
         "url": "/items/df-mt-l0-sem/",
         "teaser": null
       },{
-        "title": "Syntax",
-        "excerpt":"Given the sets \\(C\\), \\(K\\), \\(V\\), \\(Q\\) for constants, connectives, variables, and quantifiers, respectively, the language \\(L\\) is defined as follows: \\(C\\cup K\\cup V \\subseteq L\\) If \\(\\pi_{\\smtyp{\\alpha}{\\beta}} \\in L\\) and \\(\\sigma_{\\alpha} \\in L\\), then \\((\\pi\\sigma)_{\\beta} \\in L\\). If \\(\\kappa \\in \\{\\forall,\\exists\\}\\), \\(\\chi \\in V\\) and \\(\\tau_{t} \\in L\\), then...","categories": [],
+        "title": "The language of LFs (syntax)",
+        "excerpt":"Given the sets \\(C\\), \\(K\\), \\(V\\) be the sets of typed non-logical constants, logical constants, and variables, respectively, the language \\(L\\) is the smallest set such that: \\(C\\cup K\\cup V \\subseteq L\\) (atoms). If \\(\\pi_{(\\alpha\\beta)}, \\sigma_{\\alpha} \\in L\\), then \\((\\pi\\sigma)_\\beta \\in L\\) (function application). If \\(\\pi_\\beta \\in L\\) and \\(\\chi_\\alpha...","categories": [],
         "tags": [],
         "url": "/items/df-mt-l0/",
         "teaser": null
@@ -387,6 +393,18 @@ var store = [{
         "excerpt":"Given a set \\(A\\), a partition of \\(A\\) is a set of sets \\(\\{A_1, A_2, \\ldots, A_k\\}\\) such that, \\(\\bigcup_{i=1}^k A_i = A\\) and \\(A_i \\cap A_j = \\emptyset\\) for all \\(i \\neq j\\).  ","categories": [],
         "tags": [],
         "url": "/items/df-partition/",
+        "teaser": null
+      },{
+        "title": "Meaning of an LF sentence",
+        "excerpt":"Given a language \\(L = (C\\cup V,r)\\) (with constants \\(C\\) each from the set of types \\(\\tau\\) and variables \\(V\\)), domains \\(D_e, D_t\\), and a \\(t\\) type expression \\(\\psi \\in L\\), the meaning of \\(\\psi\\), denoted by \\(\\interp{\\psi}\\), is the set of models, \\[\\lbrace \\mathcal{M} | \\exists I. I \\in...","categories": [],
+        "tags": [],
+        "url": "/items/df-proposition-semantics/",
+        "teaser": null
+      },{
+        "title": "Type lookup",
+        "excerpt":"Given a language \\(L=(B,r)\\), the function \\(\\mathrm{typ}: B \\mapsto T\\) maps the basic expressions \\(B\\) to their semantic types in the set of semantic types \\(T\\) ().  ","categories": [],
+        "tags": [],
+        "url": "/items/df-sem-type-lookup/",
         "teaser": null
       },{
         "title": "Semantic types",
@@ -408,7 +426,7 @@ var store = [{
         "teaser": null
       },{
         "title": "Semantic model",
-        "excerpt":"A model \\(M\\) for a language \\(L= \\langle B, r\\rangle\\) is a triple \\(\\langle E,T,\\mathrm{lex}\\rangle\\) where \\(E\\) is a set of individuals,1 \\(T=\\lbrace 0,1\\rbrace\\), \\(\\mathrm{lex}: B \\mapsto O\\) is a function from the basic signs of \\(L\\) to the set \\(O\\) of semantic objects constructed on \\(E\\). “Individual” is used...","categories": [],
+        "excerpt":"A model \\(\\mathcal{M}\\) for a language \\(L= (B, r, \\mathrm{typ})\\) is a triple \\((D_e,D_t, I)\\) where \\(D_e\\) is the domain of individuals (type \\(e\\)),1 \\(D_t\\) is the domain of truth values (type \\(t\\)), usually \\(\\lbrace 0,1\\rbrace\\) or \\(\\lbrace \\bot,\\top\\rbrace\\), \\(I\\) is a function (dictionary) that maps the set \\(B\\) of...","categories": [],
         "tags": [],
         "url": "/items/df-semantic-model/",
         "teaser": null
@@ -423,6 +441,18 @@ var store = [{
         "excerpt":"Given any boolean function \\(f: A \\mapsto \\lbrace 0,1\\rbrace\\),  \\(\\mathrm{tset}(f) = \\lbrace a\\in A\\mid f(a) = 1 \\rbrace\\) is called the true set of \\(f\\).  ","categories": [],
         "tags": [],
         "url": "/items/df-true-set/",
+        "teaser": null
+      },{
+        "title": "Type domains",
+        "excerpt":"The function \\(\\mathrm{dom}: T \\mapsto O\\), where \\(T\\) is the set of semantic types () and \\(O\\) the set of semantic values (), is defined as,      \\(\\mathrm{dom}(\\tau)=D_\\tau\\), for \\(\\tau \\in \\lbrace e, t\\rbrace\\),   \\(\\mathrm{dom}(\\smtyp{\\alpha}{\\beta})=\\mathrm{dom}(\\beta)^{\\mathrm{dom}(\\alpha)}\\), for \\(\\alpha,\\beta \\in T\\).  ","categories": [],
+        "tags": [],
+        "url": "/items/df-type-domains/",
+        "teaser": null
+      },{
+        "title": "Typed language",
+        "excerpt":"A typed language \\(L\\) is a triple \\((B,r,\\mathrm{typ}\\) where;     \\(B\\) is the set of basic expressions of \\(L\\);   \\(r\\) the set of production rules of \\(L\\);   \\(\\mathrm{typ}: B \\mapsto T\\) is a function that maps \\(B\\) to the set of semantic types \\(T\\) ().  ","categories": [],
+        "tags": [],
+        "url": "/items/df-typed-lang/",
         "teaser": null
       },{
         "title": "Dot product",
@@ -612,7 +642,7 @@ var store = [{
         "teaser": null
       },{
         "title": "Notational conventions",
-        "excerpt":"Restore the parentheses and dots in the following: \\(\\lambda f \\lambda g \\lambda h \\lambda x.(f(g(h x)))\\) \\(xxxx\\) \\(\\lambda x.x\\lambda y.y\\) \\(\\lambda x.(x\\lambda y.yxx)x\\) Simplify the parentheses and dots in the following: \\((xy)\\) \\((x(yz))\\) \\(((xy)z)\\) \\((\\lambda x.x)\\) \\((\\lambda y.(\\lambda x.x))\\) \\((\\lambda z.(x(\\lambda y.(yz))))\\) \\((x(\\lambda z.(\\lambda y.(yz))))\\) \\((x(\\lambda x.x))\\) \\(((\\lambda y.(\\lambda...","categories": [],
+        "excerpt":"Restore the parentheses and dots in the following: @@math_item content=\\(\\lambda f \\lambda g \\lambda h \\lambda x.(f(g(h x)))\\)@@ @@math_item content=\\(xxxx\\)@@ @@math_item content=\\(\\lambda x.x\\lambda y.y\\)@@ @@math_item content=\\(\\lambda x.(x\\lambda y.yxx)x\\)@@ Simplify the parentheses and dots in the following: @@math_item content=\\((xy)\\)@@ @@math_item content=\\((x(yz))\\)@@ @@math_item content=\\(((xy)z)\\)@@ @@math_item content=\\((\\lambda x.x)\\)@@ @@math_item content=\\((\\lambda y.(\\lambda x.x))\\)@@ @@math_item...","categories": [],
         "tags": [],
         "url": "/items/ex-lambda-conventions/",
         "teaser": null
@@ -863,6 +893,12 @@ var store = [{
         "url": "/items/ex-count-item/",
         "teaser": null
       },{
+        "title": "Bubbling",
+        "excerpt":"Bubbling a sequence is to scan the sequence from left to right element-by-element and swap the current element with the next one if the current element is greater than the next one. Define a function that bubbles a sequence of integers. Use reduce in your implementation.  ","categories": [],
+        "tags": [],
+        "url": "/items/ex-bubble/",
+        "teaser": null
+      },{
         "title": "Deep count",
         "excerpt":"Given a possibly nested sequence and an item, count the occurrences of the item in the sequence.   For instance given,  [1, [2, 3], 4, [5, [6, 4]]]   you should be able to count 2 occurrences of 4.  ","categories": [],
         "tags": [],
@@ -1070,6 +1106,12 @@ var store = [{
         "title": "",
         "excerpt":"         ","categories": [],
         "tags": [],
+        "url": "/items/tr-mts-3-1/",
+        "teaser": null
+      },{
+        "title": "",
+        "excerpt":"         ","categories": [],
+        "tags": [],
         "url": "/items/tr-mts-3/",
         "teaser": null
       },{
@@ -1259,20 +1301,26 @@ var store = [{
         "url": "/tikz/tr-mts-2/",
         "teaser": null
       },{
+        "title": "Tr Mts 3 1",
+        "excerpt":"\\begin{tikzpicture}[scale=1.5] \\Tree [.\\sysm{(\\forall x ((loves'\\cnct x)\\cnct mary'))_{t}}        $\\forall x_e$        [.\\sysm{((loves'\\cnct x)\\cnct mary')_{t}}        [.\\sysm{(loves'\\cnct x)_{\\Tet}} $\\tcon{loves}{\\Teet}$ $x_{e}$ ]         [.\\sysm{\\tcon{mary}{e}} ]        ] ] \\end{tikzpicture}","categories": [],
+        "tags": [],
+        "url": "/tikz/tr-mts-3-1/",
+        "teaser": null
+      },{
         "title": "Tr Mts 3",
-        "excerpt":"\\begin{tikzpicture}[scale=1.5] \\Tree [.\\sysm{(\\forall x ((loves'\\cnct x)\\cnct mary'))_{t}} \t\t  [.\\sysm{\\forall x} \\sysm{\\forall} \\sysm{x_{e}} ]  \t      [.\\sysm{((loves'\\cnct x)\\cnct mary')_{t}} [.\\sysm{(loves'\\cnct x)_{\\Tet}}    \t\t\t\t$\\tcon{loves}{\\Teet}$  \t\t\t\t$x_{e}$ ]  \t\t\t  [.\\sysm{\\tcon{mary}{e}} ] \t] ] \\end{tikzpicture}","categories": [],
+        "excerpt":"\\begin{tikzpicture}[scale=1.5] \\Tree [.\\sysm{(\\forall x ((loves'\\cnct x)\\cnct mary'))_{t}}        $\\forall$        [.\\sysm{(\\lambda x ((loves'\\cnct x)\\cnct mary'))_{et}}        [.\\sysm{\\lambda x_{e}} ]         [.\\sysm{((loves'\\cnct x)\\cnct mary')_{t}}        [.\\sysm{(loves'\\cnct x)_{\\Tet}} $\\tcon{loves}{\\Teet}$ $x_{e}$ ]         [.\\sysm{\\tcon{mary}{e}} ]        ]        ] ] \\end{tikzpicture}","categories": [],
         "tags": [],
         "url": "/tikz/tr-mts-3/",
         "teaser": null
       },{
         "title": "Tr Mts 4",
-        "excerpt":"\\begin{tikzpicture} \\Tree [.\\sysm{(\\forall x ((\\cond ((loves'\\cnct x)\\cnct mary')) (\\exists y (broken'\\cnct y))))_{t}} [.\\sysm{\\forall x} \\sysm{\\forall} \\sysm{x_{e}} ] [.\\sysm{((\\cond ((loves'\\cnct x)\\cnct mary')) (\\exists y (broken'\\cnct y)))_{t}} [.\\sysm{(\\cond ((loves'\\cnct x)\\cnct mary'))_{\\smtyp{t}{t}}} \\sysm{\\cond_{\\smtyp{t}{\\smtyp{t}{t}}}} [.\\sysm{((loves'\\cnct x)\\cnct mary')_{t}} [.\\sysm{(loves'\\cnct x)_{\\Tet}} $\\tcon{loves}{\\Teet}$ $x_{e}$ ] [.\\sysm{\\tcon{mary}{e}} ] ] ] [.\\sysm{(\\exists y (broken'\\cnct y))_{t}} [.\\sysm{\\exists y} \\sysm{\\exists} \\sysm{y_{e}}...","categories": [],
+        "excerpt":"\\begin{tikzpicture} \\Tree [.\\sysm{(\\forall x ((\\cond ((loves'\\cnct x)\\cnct mary')) (\\exists y (broken'\\cnct y))))_{t}} \\sysm{\\forall x_e} [.\\sysm{((\\cond ((loves'\\cnct x)\\cnct mary')) (\\exists y (broken'\\cnct y)))_{t}} [.\\sysm{(\\cond ((loves'\\cnct x)\\cnct mary'))_{\\smtyp{t}{t}}} \\sysm{\\cond_{\\smtyp{t}{\\smtyp{t}{t}}}} [.\\sysm{((loves'\\cnct x)\\cnct mary')_{t}} [.\\sysm{(loves'\\cnct x)_{\\Tet}} $\\tcon{loves}{\\Teet}$ $x_{e}$ ] [.\\sysm{\\tcon{mary}{e}} ] ] ] [.\\sysm{(\\exists y (broken'\\cnct y))_{t}} \\sysm{\\exists y_e} [.\\sysm{(broken'\\cnct y)_{t}} \\sysm{\\tcon{broken}{\\Tet}} \\sysm{y_{e}} ]...","categories": [],
         "tags": [],
         "url": "/tikz/tr-mts-4/",
         "teaser": null
       },{
         "title": "Tr Mts 5",
-        "excerpt":"\\begin{tikzpicture} \\Tree [.\\sysm{\\forall x (\\cond (loves' x\\cnct mary')\\cnct (\\exists y (broken' y)))} [.\\sysm{\\forall x} \\sysm{\\forall} \\sysm{x_{e}} ] [.\\sysm{\\cond (loves' x\\cnct mary')\\cnct (\\exists y (broken' y))} [.\\sysm{\\cond (loves' x\\cnct mary')} \\sysm{\\cond_{\\smtyp{t}{\\smtyp{t}{t}}}} [.\\sysm{loves'\\cnct x\\cnct mary'} [.\\sysm{loves' x} $\\tcon{loves}{\\Teet}$ $x_{e}$ ] [.\\sysm{\\tcon{mary}{e}} ] ] ] [.\\sysm{\\exists y (broken' y)} [.\\sysm{\\exists y} \\sysm{\\exists} \\sysm{y_{e}}...","categories": [],
+        "excerpt":"\\begin{tikzpicture} \\Tree [.\\sysm{\\forall x (\\cond (loves' x\\cnct mary')\\cnct (\\exists y (broken' y)))} \\sysm{\\forall x_e} [.\\sysm{\\cond (loves' x\\cnct mary')\\cnct (\\exists y (broken' y))} [.\\sysm{\\cond (loves' x\\cnct mary')} \\sysm{\\cond_{\\smtyp{t}{\\smtyp{t}{t}}}} [.\\sysm{loves'\\cnct x\\cnct mary'} [.\\sysm{loves' x} $\\tcon{loves}{\\Teet}$ $x_{e}$ ] [.\\sysm{\\tcon{mary}{e}} ] ] ] [.\\sysm{\\exists y (broken' y)} \\sysm{\\exists y_e} [.\\sysm{broken'\\cnct y} \\sysm{\\tcon{broken}{\\Tet}} \\sysm{y_{e}} ]...","categories": [],
         "tags": [],
         "url": "/tikz/tr-mts-5/",
         "teaser": null
@@ -1628,11 +1676,14 @@ var store = [{
     "title": "Solution: Count item",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-count-item/"
   },{
+    "title": "Solution: Bubbling",
+    "excerpt":"```python from functools import reduce from coursepy.typing import Sequence ``` ```python def bubble(seq: list[int]) -> list[int]: \"\"\"single pass bubble\"\"\" return\\ (seq if not seq else reduce( lambda store, it: store[:-1] + ([store[-1],it,] if store[-1] ```python bubble([3, 2, 1]) ``` ```output [2, 1, 3] ``` ```python bubble([3]) ``` ```output [3] ```...","url": "https://umutozge.github.io/solutions/ex-bubble/"
+  },{
     "title": "Solution: Deep count",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-deep-count/"
   },{
     "title": "Solution: Dropping",
-    "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-drop/"
+    "excerpt":"The solution for dropping from the front is trivial. For dropping from back, we first construct a table of size n+1 times n. For instance for dropping 3 items from the back of [1,2,3,4,5] we have: ``` None None None 1 None None 1 2 None 1 2 3 ```...","url": "https://umutozge.github.io/solutions/ex-drop/"
   },{
     "title": "Solution: Enumerating",
     "excerpt":"Solution not written yet.          Back to exercise      ","url": "https://umutozge.github.io/solutions/ex-enumerate/"
